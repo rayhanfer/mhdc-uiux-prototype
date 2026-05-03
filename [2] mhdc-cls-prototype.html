@@ -1,0 +1,2060 @@
+<!-- MHDC Learning & Competency Portal -->
+<style>
+  :root{
+    --bg:#f5f7fb; --bg-2:#ffffff; --bg-3:#f0f3f9;
+    --ink:#0f1b2d; --ink-2:#33425a; --ink-3:#6b7891; --ink-4:#9aa5b8;
+    --line:#e3e8f0; --line-2:#d6dde8;
+    --primary:#1a4fa3; --primary-2:#0f3a82; --primary-soft:#e8f0fb;
+    --teal:#0e8f7e; --teal-soft:#dff5f0;
+    --amber:#b8730a; --amber-soft:#fcefd6;
+    --red:#b8333d; --red-soft:#fbe2e4;
+    --gray:#5b6577; --gray-soft:#eceff5;
+    --violet:#6b3fa0; --violet-soft:#ece4f7;
+    --shadow:0 1px 2px rgba(15,27,45,.04), 0 4px 14px rgba(15,27,45,.06);
+    --radius:10px; --radius-sm:6px; --radius-lg:14px;
+  }
+  [data-theme="dark"]{
+    --bg:#0c1220; --bg-2:#131a2b; --bg-3:#1a2236;
+    --ink:#e7ecf5; --ink-2:#c2cad9; --ink-3:#8b94a8; --ink-4:#5d6478;
+    --line:#222b41; --line-2:#2c3756;
+    --primary:#5a8de0; --primary-2:#7aa4ea; --primary-soft:#1d2944;
+    --teal:#3eb8a4; --teal-soft:#143028;
+    --amber:#e5a445; --amber-soft:#3a2810;
+    --red:#e06b75; --red-soft:#3a1a1f;
+    --gray:#8a93a6; --gray-soft:#202840;
+    --violet:#a78bd6; --violet-soft:#251a3a;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.25);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;font-size:13.5px;line-height:1.5}
+  button{font-family:inherit;cursor:pointer}
+  a{color:var(--primary);text-decoration:none}
+  /* ============ LOGIN ============ */
+  .login-wrap{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;background:var(--bg)}
+  .login-hero{background:linear-gradient(140deg,#0f3a82,#1a4fa3 55%,#2d6cc0);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+  .login-hero::after{content:"";position:absolute;right:-120px;bottom:-120px;width:400px;height:400px;border-radius:50%;background:rgba(255,255,255,.05)}
+  .login-hero::before{content:"";position:absolute;left:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.04)}
+  .login-hero-content{position:relative;z-index:1}
+  .brand-mark{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;margin-bottom:48px}
+  .brand-mark .logo{width:40px;height:40px;border-radius:10px;background:#fff;color:#1a4fa3;display:grid;place-items:center;font-size:18px;font-weight:800}
+  .login-hero h1{font-size:32px;line-height:1.25;margin:0 0 16px;font-weight:700}
+  .login-hero p{font-size:14px;opacity:.92;max-width:440px;margin:0 0 32px}
+  .login-pillars{display:grid;gap:14px;max-width:440px;position:relative;z-index:1}
+  .login-pill{display:flex;gap:12px;align-items:flex-start;padding:14px;background:rgba(255,255,255,.08);border-radius:10px;border:1px solid rgba(255,255,255,.12)}
+  .login-pill .ic{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.15);display:grid;place-items:center;flex-shrink:0;font-size:14px}
+  .login-pill .lp-t{font-weight:600;margin-bottom:2px;font-size:13.5px}
+  .login-pill .lp-d{font-size:12px;opacity:.85;line-height:1.45}
+  .login-form-side{display:flex;align-items:center;justify-content:center;padding:32px}
+  .login-card{width:100%;max-width:420px}
+  .login-card h2{margin:0 0 6px;font-size:22px;color:var(--ink)}
+  .login-card .sub{color:var(--ink-3);margin:0 0 24px;font-size:13px}
+  .field{display:block;margin-bottom:14px}
+  .field label{display:block;font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:6px;letter-spacing:.2px}
+  .input,.select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line-2);border-radius:8px;background:var(--bg-2);color:var(--ink);font-size:13.5px;font-family:inherit;outline:none;transition:.15s}
+  textarea{resize:vertical;min-height:80px}
+  .input:focus,.select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+  .btn{padding:10px 16px;border-radius:8px;border:1px solid transparent;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;justify-content:center;background:var(--bg-2);color:var(--ink-2);border-color:var(--line-2);transition:.15s}
+  .btn:hover{background:var(--bg-3)}
+  .btn-primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+  .btn-primary:hover{background:var(--primary-2);border-color:var(--primary-2)}
+  .btn-ghost{background:transparent;border-color:transparent;color:var(--ink-2)}
+  .btn-ghost:hover{background:var(--bg-3)}
+  .btn-danger{background:var(--red);color:#fff;border-color:var(--red)}
+  .btn-block{width:100%}
+  .btn-sm{padding:6px 10px;font-size:12px}
+  .login-error{background:var(--red-soft);color:var(--red);padding:10px 12px;border-radius:8px;font-size:12.5px;margin-bottom:14px;border:1px solid var(--red);display:none}
+  .login-error.show{display:block}
+  .quick-roles{margin-top:18px;padding-top:18px;border-top:1px dashed var(--line-2)}
+  .quick-roles .qr-title{font-size:11.5px;color:var(--ink-3);margin-bottom:10px;letter-spacing:.4px;text-transform:uppercase;font-weight:600}
+  .quick-roles-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .qr-btn{padding:10px;background:var(--bg-3);border:1px solid var(--line);border-radius:8px;text-align:left;font-size:11.5px;line-height:1.35;color:var(--ink-2);font-weight:500;transition:.15s}
+  .qr-btn:hover{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
+  .qr-btn b{display:block;font-size:12.5px;color:var(--ink);margin-bottom:2px}
+  .qr-btn:hover b{color:var(--primary)}
+  /* ============ APP SHELL ============ */
+  .app{display:none;min-height:100vh}
+  .app.show{display:grid;grid-template-columns:240px 1fr}
+  .sidebar{background:var(--bg-2);border-right:1px solid var(--line);padding:16px 0;position:sticky;top:0;height:100vh;overflow-y:auto}
+  .sb-brand{display:flex;align-items:center;gap:10px;padding:0 16px 18px;border-bottom:1px solid var(--line);margin-bottom:12px}
+  .sb-brand .logo{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#1a4fa3,#2d6cc0);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;flex-shrink:0}
+  .sb-brand .nm{font-weight:700;font-size:13px;line-height:1.2}
+  .sb-brand .sl{font-size:11px;color:var(--ink-3)}
+  .sb-section{padding:0 12px;margin-bottom:6px;font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--ink-4);font-weight:700;margin-top:14px}
+  .nav{list-style:none;padding:0 8px;margin:0}
+  .nav li{margin:2px 0}
+  .nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:7px;color:var(--ink-2);font-size:13px;font-weight:500;transition:.12s}
+  .nav a:hover{background:var(--bg-3);color:var(--ink)}
+  .nav a.active{background:var(--primary-soft);color:var(--primary);font-weight:600}
+  .nav .ico{width:18px;height:18px;display:grid;place-items:center;font-size:13px;flex-shrink:0;opacity:.85}
+  .nav .badge{margin-left:auto;background:var(--primary);color:#fff;font-size:10px;padding:1px 6px;border-radius:8px;font-weight:600}
+  .topbar{background:var(--bg-2);border-bottom:1px solid var(--line);padding:10px 24px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:50;height:56px}
+  .crumb{font-size:13px;color:var(--ink-3)}
+  .crumb b{color:var(--ink);font-weight:600}
+  .topbar-spacer{flex:1}
+  .search-wrap{position:relative;width:280px}
+  .search-wrap .input{padding-left:30px;height:34px;font-size:12.5px}
+  .search-wrap .icn{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--ink-4);font-size:13px}
+  .role-switcher{display:flex;align-items:center;gap:6px;padding:4px;background:var(--bg-3);border-radius:8px;border:1px solid var(--line)}
+  .role-switcher .select{height:30px;font-size:12px;padding:4px 8px;background:transparent;border:none;font-weight:600;color:var(--ink)}
+  .icon-btn{width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--bg-2);color:var(--ink-2);display:grid;place-items:center;position:relative}
+  .icon-btn:hover{background:var(--bg-3);color:var(--ink)}
+  .icon-btn .dot{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--red);border:2px solid var(--bg-2)}
+  .me-chip{display:flex;align-items:center;gap:8px;padding:3px 10px 3px 4px;border-radius:20px;background:var(--bg-3);border:1px solid var(--line)}
+  .avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#1a4fa3,#0e8f7e);color:#fff;font-weight:600;display:grid;place-items:center;font-size:11px;flex-shrink:0}
+  .avatar.lg{width:40px;height:40px;font-size:14px}
+  .me-chip .nm{font-size:12px;font-weight:600}
+  .me-chip .rl{font-size:10.5px;color:var(--ink-3)}
+  .main{padding:22px 24px 60px;max-width:100%;overflow-x:hidden}
+  .page-h{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+  .page-h h1{margin:0 0 4px;font-size:21px;color:var(--ink);font-weight:700;letter-spacing:-.2px}
+  .page-h .sub{color:var(--ink-3);font-size:13px;margin:0;max-width:680px}
+  .page-h .actions{display:flex;gap:8px;flex-wrap:wrap}
+  /* Cards & grids */
+  .card{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .card.tight{padding:14px}
+  .card-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .card-h h3{margin:0;font-size:14px;color:var(--ink);font-weight:600}
+  .card-h .sub{color:var(--ink-3);font-size:12px}
+  .grid{display:grid;gap:14px}
+  .gc-4{grid-template-columns:repeat(4,1fr)} .gc-3{grid-template-columns:repeat(3,1fr)} .gc-2{grid-template-columns:repeat(2,1fr)}
+  @media (max-width:1100px){.gc-4{grid-template-columns:repeat(2,1fr)}.gc-3{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:720px){.gc-4,.gc-3,.gc-2{grid-template-columns:1fr}}
+  .stat{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:16px;position:relative;overflow:hidden}
+  .stat .lbl{font-size:11.5px;color:var(--ink-3);font-weight:600;letter-spacing:.3px;text-transform:uppercase}
+  .stat .val{font-size:26px;font-weight:700;color:var(--ink);margin-top:4px;letter-spacing:-.5px}
+  .stat .delta{font-size:11.5px;color:var(--teal);font-weight:600;margin-top:4px}
+  .stat .delta.warn{color:var(--amber)} .stat .delta.bad{color:var(--red)}
+  .stat .ic{position:absolute;right:14px;top:14px;width:32px;height:32px;border-radius:8px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-size:15px}
+  .stat.t-teal .ic{background:var(--teal-soft);color:var(--teal)}
+  .stat.t-amber .ic{background:var(--amber-soft);color:var(--amber)}
+  .stat.t-red .ic{background:var(--red-soft);color:var(--red)}
+  .stat.t-violet .ic{background:var(--violet-soft);color:var(--violet)}
+  /* Chips */
+  .chip{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;line-height:1.6;border:1px solid transparent;white-space:nowrap}
+  .chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.7}
+  .c-blue{background:var(--primary-soft);color:var(--primary)}
+  .c-teal{background:var(--teal-soft);color:var(--teal)}
+  .c-amber{background:var(--amber-soft);color:var(--amber)}
+  .c-red{background:var(--red-soft);color:var(--red)}
+  .c-gray{background:var(--gray-soft);color:var(--gray)}
+  .c-violet{background:var(--violet-soft);color:var(--violet)}
+  .chip.no-dot::before{display:none}
+  /* Tables */
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-2)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{text-align:left;padding:10px 14px;background:var(--bg-3);font-weight:600;color:var(--ink-2);border-bottom:1px solid var(--line);font-size:11.5px;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
+  td{padding:10px 14px;border-bottom:1px solid var(--line);color:var(--ink-2);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tr.clickable{cursor:pointer;transition:.1s}
+  tr.clickable:hover td{background:var(--bg-3)}
+  td.mono{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:11.5px;color:var(--ink-3)}
+  td b{color:var(--ink);font-weight:600}
+  /* Progress bar */
+  .pbar{height:6px;background:var(--gray-soft);border-radius:3px;overflow:hidden;min-width:80px}
+  .pbar > div{height:100%;background:var(--primary);border-radius:3px;transition:.3s}
+  .pbar.teal > div{background:var(--teal)}
+  .pbar.amber > div{background:var(--amber)}
+  .pbar.red > div{background:var(--red)}
+  .pbar.gray > div{background:var(--gray)}
+  /* Tabs */
+  .tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto}
+  .tab{padding:9px 14px;border:none;background:transparent;color:var(--ink-3);font-weight:600;font-size:12.5px;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+  .tab:hover{color:var(--ink-2)}
+  .tab.active{color:var(--primary);border-bottom-color:var(--primary)}
+  /* Filter bar */
+  .filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+  .filter-bar .input,.filter-bar .select{height:34px;font-size:12.5px;min-width:140px;width:auto}
+  .filter-bar .search{flex:1;min-width:200px;max-width:320px}
+  /* Drawer */
+  .drawer-back{position:fixed;inset:0;background:rgba(15,27,45,.4);z-index:80;opacity:0;pointer-events:none;transition:.18s}
+  .drawer-back.show{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;right:0;top:0;height:100vh;width:520px;max-width:100vw;background:var(--bg-2);box-shadow:-4px 0 24px rgba(0,0,0,.12);z-index:81;display:flex;flex-direction:column;transform:translateX(100%);transition:.22s}
+  .drawer.show{transform:translateX(0)}
+  .drawer-h{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .drawer-h h3{margin:0;font-size:15px}
+  .drawer-h .sub{font-size:12px;color:var(--ink-3);margin-top:2px}
+  .drawer-body{padding:18px 20px;overflow-y:auto;flex:1}
+  .drawer-foot{padding:12px 20px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;background:var(--bg-3)}
+  /* Modal */
+  .modal-back{position:fixed;inset:0;background:rgba(15,27,45,.42);z-index:90;display:none;align-items:center;justify-content:center;padding:24px}
+  .modal-back.show{display:flex}
+  .modal{background:var(--bg-2);border-radius:var(--radius-lg);width:100%;max-width:560px;max-height:88vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+  .modal.lg{max-width:760px}
+  .modal-h{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+  .modal-h h3{margin:0;font-size:15px}
+  .modal-body{padding:18px 20px;overflow-y:auto}
+  .modal-foot{padding:12px 20px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
+  .x-btn{background:transparent;border:none;color:var(--ink-3);font-size:18px;cursor:pointer;width:28px;height:28px;border-radius:6px}
+  .x-btn:hover{background:var(--bg-3);color:var(--ink)}
+  /* Forms */
+  .frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .frow.three{grid-template-columns:repeat(3,1fr)}
+  /* KV list (drawer details) */
+  .kv{display:grid;grid-template-columns:140px 1fr;gap:6px 14px;font-size:12.5px;margin-bottom:14px}
+  .kv dt{color:var(--ink-3);font-weight:500}
+  .kv dd{margin:0;color:var(--ink);font-weight:500}
+  .section-t{font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--ink-3);margin:18px 0 8px}
+  /* Roadmap board */
+  .month-board{display:grid;grid-template-columns:repeat(6,minmax(180px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px}
+  .month-col{background:var(--bg-3);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:200px}
+  .month-col h4{margin:0 0 10px;font-size:12px;font-weight:700;color:var(--ink-2);display:flex;justify-content:space-between;align-items:center}
+  .month-col h4 .ct{font-size:10.5px;background:var(--bg-2);padding:1px 7px;border-radius:8px;color:var(--ink-3);font-weight:600}
+  .comp-card{background:var(--bg-2);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px;cursor:pointer;transition:.15s}
+  .comp-card:hover{border-color:var(--primary);box-shadow:0 2px 8px rgba(26,79,163,.08)}
+  .comp-card .cc-code{font-size:10.5px;color:var(--ink-3);font-family:"SF Mono",Menlo,monospace;margin-bottom:4px}
+  .comp-card .cc-title{font-size:12px;font-weight:600;color:var(--ink);margin-bottom:6px;line-height:1.35}
+  .comp-card .cc-elem{font-size:11px;color:var(--ink-2);margin-bottom:8px;line-height:1.4}
+  .comp-card .cc-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  /* Empty / loading */
+  .empty{text-align:center;padding:32px 16px;color:var(--ink-3)}
+  .empty .em-ic{font-size:32px;margin-bottom:8px;opacity:.5}
+  .empty .em-t{font-size:13px;color:var(--ink-2);font-weight:600;margin-bottom:4px}
+  .skeleton{background:linear-gradient(90deg,var(--bg-3),var(--bg-2),var(--bg-3));background-size:200% 100%;animation:sk 1.4s infinite;border-radius:6px;height:12px;margin:6px 0}
+  @keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+  /* Toast */
+  .toast-wrap{position:fixed;bottom:20px;right:20px;z-index:100;display:flex;flex-direction:column;gap:8px}
+  .toast{background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-size:12.5px;box-shadow:0 4px 20px rgba(0,0,0,.18);display:flex;align-items:center;gap:8px;animation:slideIn .25s;max-width:340px}
+  .toast.success{background:var(--teal)} .toast.warn{background:var(--amber)} .toast.error{background:var(--red)}
+  @keyframes slideIn{from{transform:translateX(20px);opacity:0}to{transform:translateX(0);opacity:1}}
+  /* SECI banner */
+  .seci-banner{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+  @media (max-width:900px){.seci-banner{grid-template-columns:repeat(2,1fr)}}
+  .seci{padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg-2)}
+  .seci .sk{font-size:10.5px;font-weight:700;letter-spacing:.4px;color:var(--ink-3);text-transform:uppercase}
+  .seci .st{font-size:12px;color:var(--ink);font-weight:600;margin-top:2px}
+  .seci .sd{font-size:11px;color:var(--ink-3);margin-top:3px;line-height:1.4}
+  /* Theme toggle dot */
+  .theme-toggle{font-size:14px}
+  /* utility */
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .row.between{justify-content:space-between}
+  .text-mute{color:var(--ink-3)} .text-sm{font-size:12px} .text-xs{font-size:11px}
+  .mb-0{margin-bottom:0!important}.mb-2{margin-bottom:8px}.mb-3{margin-bottom:14px}.mb-4{margin-bottom:18px}
+  .mt-2{margin-top:8px}.mt-3{margin-top:14px}.mt-4{margin-top:18px}
+  hr{border:none;border-top:1px solid var(--line);margin:14px 0}
+  /* Timeline */
+  .timeline{position:relative;padding-left:22px}
+  .timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .tl-item{position:relative;padding-bottom:14px}
+  .tl-item::before{content:"";position:absolute;left:-19px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--bg-2);border:2px solid var(--primary)}
+  .tl-item.done::before{background:var(--teal);border-color:var(--teal)}
+  .tl-item.warn::before{background:var(--amber);border-color:var(--amber)}
+  .tl-meta{font-size:11px;color:var(--ink-3);margin-bottom:2px}
+  .tl-t{font-size:12.5px;font-weight:600;color:var(--ink)}
+  .tl-d{font-size:12px;color:var(--ink-2);margin-top:2px}
+  /* Mobile shell */
+  @media (max-width:900px){
+    .app.show{grid-template-columns:1fr}
+    .sidebar{display:none}
+    .login-wrap{grid-template-columns:1fr}
+    .login-hero{padding:30px;min-height:auto}
+    .login-hero h1{font-size:24px}
+    .login-pillars{display:none}
+  }
+  /* Tag list */
+  .tag-list{display:flex;gap:6px;flex-wrap:wrap}
+  /* Highlight wrap */
+  .hl-box{background:var(--primary-soft);border-left:3px solid var(--primary);padding:10px 12px;border-radius:6px;font-size:12px;color:var(--ink-2)}
+  .hl-box.warn{background:var(--amber-soft);border-left-color:var(--amber)}
+  .hl-box.success{background:var(--teal-soft);border-left-color:var(--teal)}
+</style>
+
+<!-- ===================== LOGIN ===================== -->
+<div class="login-wrap" id="loginScreen">
+  <div class="login-hero">
+    <div class="login-hero-content">
+      <div class="brand-mark"><div class="logo">M</div><div>MHDC Group<br><span style="opacity:.75;font-weight:500;font-size:12px">Dental Care Network</span></div></div>
+      <h1>Sistem Informasi Manajemen Pembelajaran untuk Standardisasi Kompetensi Perawat Gigi</h1>
+      <p>Platform terintegrasi yang menghubungkan competency framework, roadmap kompetensi, pembelajaran, mentoring, asesmen, dan portofolio bukti pembelajaran untuk perawat gigi MHDC.</p>
+      <div class="login-pillars">
+        <div class="login-pill"><div class="ic">📚</div><div><div class="lp-t">Standardisasi Kompetensi</div><div class="lp-d">Roadmap berbasis level wajib & target waktu Bulan 1–6 sesuai SKK Terapis Gigi.</div></div></div>
+        <div class="login-pill"><div class="ic">🔄</div><div><div class="lp-t">Knowledge Management berbasis SECI</div><div class="lp-d">Mengubah tacit knowledge perawat senior menjadi pengetahuan praktik yang terdokumentasi.</div></div></div>
+        <div class="login-pill"><div class="ic">📊</div><div><div class="lp-t">Monitoring & Pelaporan Terintegrasi</div><div class="lp-d">Pemantauan progres individu & kelompok lintas cabang, level, dan area kompetensi.</div></div></div>
+      </div>
+    </div>
+    <div style="position:relative;z-index:1;font-size:11px;opacity:.7">© 2026 MHDC Group · Internal Learning Portal</div>
+  </div>
+  <div class="login-form-side">
+    <div class="login-card">
+      <h2>Masuk ke Portal</h2>
+      <p class="sub">Gunakan kredensial MHDC Anda untuk mengakses sistem.</p>
+      <div class="login-error" id="loginError">Username atau password tidak sesuai. Silakan coba lagi.</div>
+      <form onsubmit="event.preventDefault();attemptLogin()">
+        <div class="field"><label>Username / NIP</label><input class="input" id="loginUser" placeholder="contoh: pg.siti.aulia" autocomplete="off"></div>
+        <div class="field"><label>Password</label><input class="input" id="loginPass" type="password" placeholder="Masukkan password"></div>
+        <div class="row between mb-3">
+          <label class="row text-sm" style="gap:6px"><input type="checkbox"> Ingat saya</label>
+          <a href="#" class="text-sm" onclick="event.preventDefault();toast('Hubungi admin Tim Training','warn')">Lupa password?</a>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Masuk</button>
+      </form>
+      <div class="quick-roles">
+        <div class="qr-title">Demo · Login Cepat berdasarkan Peran</div>
+        <div class="quick-roles-grid">
+          <button class="qr-btn" onclick="quickLogin('PERAWAT')"><b>Perawat Gigi</b>Siti Aulia · MHDC Bulog</button>
+          <button class="qr-btn" onclick="quickLogin('MENTOR')"><b>Mentor Perawat</b>Maya Kartika · MHDC Menara</button>
+          <button class="qr-btn" onclick="quickLogin('TRAINING')"><b>Tim Training</b>Tim Training MHDC</button>
+          <button class="qr-btn" onclick="quickLogin('OPERASIONAL')"><b>Divisi Operasional Perawat</b>Standardisasi & Roadmap</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== APP SHELL ===================== -->
+<div class="app" id="app">
+  <aside class="sidebar">
+    <div class="sb-brand"><div class="logo">M</div><div><div class="nm">MHDC Learning</div><div class="sl">Competency Portal</div></div></div>
+    <div id="navWrap"></div>
+  </aside>
+  <main>
+    <div class="topbar">
+      <div class="crumb" id="crumb">Dashboard</div>
+      <div class="topbar-spacer"></div>
+      <div class="search-wrap"><span class="icn">🔍</span><input class="input" placeholder="Cari kompetensi, konten, perawat…" id="globalSearch"></div>
+      <div class="role-switcher" title="Switch role (demo)">
+        <span style="font-size:14px;padding:0 4px">👤</span>
+        <select class="select" id="roleSwitch" onchange="switchRole(this.value)"></select>
+      </div>
+      <button class="icon-btn" onclick="openNotifs()" title="Notifikasi">🔔<span class="dot"></span></button>
+      <button class="icon-btn theme-toggle" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+      <div class="me-chip"><div class="avatar" id="meAvatar">SA</div><div><div class="nm" id="meName">—</div><div class="rl" id="meRole">—</div></div></div>
+      <button class="icon-btn" onclick="logout()" title="Keluar">⎋</button>
+    </div>
+    <div class="main" id="viewRoot"></div>
+  </main>
+</div>
+
+<!-- ===================== DRAWERS / MODALS ===================== -->
+<div class="drawer-back" id="drawerBack" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-h"><div><h3 id="drawerTitle">Detail</h3><div class="sub" id="drawerSub"></div></div><button class="x-btn" onclick="closeDrawer()">✕</button></div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</div>
+<div class="modal-back" id="modalBack">
+  <div class="modal" id="modal">
+    <div class="modal-h"><h3 id="modalTitle">Form</h3><button class="x-btn" onclick="closeModal()">✕</button></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+/* =================== DATA LAYER (in-memory, reflects 19-table final design) =================== */
+
+const peran = [
+  {id_peran:1, nama_peran:'Perawat Gigi', deskripsi_peran:'Pengguna pembelajar yang mengikuti roadmap kompetensi'},
+  {id_peran:2, nama_peran:'Mentor Perawat', deskripsi_peran:'Perawat senior pendamping & penilai kompetensi'},
+  {id_peran:3, nama_peran:'Tim Training', deskripsi_peran:'Pengelola konten pembelajaran & pelaporan'},
+  {id_peran:4, nama_peran:'Divisi Operasional Perawat', deskripsi_peran:'Pengelola competency framework & roadmap'},
+];
+
+const cabang = [
+  {id_cabang:1, kode_cabang:'BLG', nama_cabang:'MHDC Bulog', kota:'Jakarta Selatan', jenis:'Dewasa', status:'Aktif'},
+  {id_cabang:2, kode_cabang:'MNS', nama_cabang:'MHDC Menara Sentraya', kota:'Jakarta Selatan', jenis:'Dewasa', status:'Aktif'},
+  {id_cabang:3, kode_cabang:'MKK', nama_cabang:'Medikids Kemang', kota:'Jakarta Selatan', jenis:'Anak', status:'Aktif'},
+  {id_cabang:4, kode_cabang:'MKB', nama_cabang:'Medikids Bintaro', kota:'Tangerang Selatan', jenis:'Anak', status:'Aktif'},
+  {id_cabang:5, kode_cabang:'MKE', nama_cabang:'Medikids Bekasi', kota:'Bekasi', jenis:'Anak', status:'Aktif'},
+  {id_cabang:6, kode_cabang:'MBS', nama_cabang:'Medikids BSD', kota:'Tangerang Selatan', jenis:'Anak', status:'Aktif'},
+  {id_cabang:7, kode_cabang:'MBO', nama_cabang:'Medikids Bogor', kota:'Bogor', jenis:'Anak', status:'Aktif'},
+  {id_cabang:8, kode_cabang:'MCB', nama_cabang:'Medikids Cibubur', kota:'Jakarta Timur', jenis:'Anak', status:'Aktif'},
+];
+
+const layanan = [
+  {id_layanan:1, kode:'LYN-01', nama:'Pemeriksaan Umum', kategori:'Diagnosis', status:'Aktif'},
+  {id_layanan:2, kode:'LYN-02', nama:'Pembersihan Karang Gigi (Scaling)', kategori:'Preventif', status:'Aktif'},
+  {id_layanan:3, kode:'LYN-03', nama:'Tumpatan Permanen', kategori:'Restoratif', status:'Aktif'},
+  {id_layanan:4, kode:'LYN-04', nama:'Pencabutan Gigi Susu', kategori:'Bedah Minor', status:'Aktif'},
+  {id_layanan:5, kode:'LYN-05', nama:'Fissure Sealant', kategori:'Preventif', status:'Aktif'},
+  {id_layanan:6, kode:'LYN-06', nama:'Topikal Aplikasi Fluoride', kategori:'Preventif', status:'Aktif'},
+];
+
+const cabangLayanan = [
+  {id_cabang:1,id_layanan:1,status:'Tersedia'},{id_cabang:1,id_layanan:2,status:'Tersedia'},{id_cabang:1,id_layanan:3,status:'Tersedia'},
+  {id_cabang:3,id_layanan:4,status:'Tersedia'},{id_cabang:3,id_layanan:5,status:'Tersedia'},{id_cabang:3,id_layanan:6,status:'Tersedia'},
+  {id_cabang:2,id_layanan:1,status:'Tersedia'},{id_cabang:2,id_layanan:2,status:'Tersedia'},
+];
+
+const pengguna = [
+  // Perawat Gigi
+  {id_pengguna:'PG-001', id_peran:1, id_cabang:1, nama_lengkap:'Siti Aulia', nomor_induk:'MHDC-PG-2024-001', email:'siti.aulia@mhdc.id', username:'pg.siti.aulia', level_pengguna:2, status_akun:'Aktif'},
+  {id_pengguna:'PG-007', id_peran:1, id_cabang:2, nama_lengkap:'Rani Prameswari', nomor_induk:'MHDC-PG-2024-007', email:'rani.p@mhdc.id', username:'pg.rani', level_pengguna:3, status_akun:'Aktif'},
+  {id_pengguna:'PG-014', id_peran:1, id_cabang:3, nama_lengkap:'Dinda Safitri', nomor_induk:'MHDC-PG-2025-014', email:'dinda.s@mhdc.id', username:'pg.dinda', level_pengguna:2, status_akun:'Aktif'},
+  {id_pengguna:'PG-021', id_peran:1, id_cabang:4, nama_lengkap:'Nadia Putri', nomor_induk:'MHDC-PG-2025-021', email:'nadia.p@mhdc.id', username:'pg.nadia', level_pengguna:3, status_akun:'Aktif'},
+  {id_pengguna:'PG-028', id_peran:1, id_cabang:5, nama_lengkap:'Anisa Rahma', nomor_induk:'MHDC-PG-2025-028', email:'anisa.r@mhdc.id', username:'pg.anisa', level_pengguna:2, status_akun:'Aktif'},
+  {id_pengguna:'PG-033', id_peran:1, id_cabang:6, nama_lengkap:'Ratih Kumala', nomor_induk:'MHDC-PG-2026-033', email:'ratih.k@mhdc.id', username:'pg.ratih', level_pengguna:2, status_akun:'Aktif'},
+  // Mentor
+  {id_pengguna:'MT-003', id_peran:2, id_cabang:2, nama_lengkap:'Maya Kartika', nomor_induk:'MHDC-MT-2020-003', email:'maya.k@mhdc.id', username:'mt.maya', level_pengguna:4, status_akun:'Aktif'},
+  {id_pengguna:'MT-005', id_peran:2, id_cabang:1, nama_lengkap:'Dewi Lestari', nomor_induk:'MHDC-MT-2019-005', email:'dewi.l@mhdc.id', username:'mt.dewi', level_pengguna:4, status_akun:'Aktif'},
+  {id_pengguna:'MT-009', id_peran:2, id_cabang:3, nama_lengkap:'Rika Amalia', nomor_induk:'MHDC-MT-2021-009', email:'rika.a@mhdc.id', username:'mt.rika', level_pengguna:4, status_akun:'Aktif'},
+  // Tim Training
+  {id_pengguna:'TR-001', id_peran:3, id_cabang:2, nama_lengkap:'Tim Training MHDC', nomor_induk:'MHDC-TR-001', email:'training@mhdc.id', username:'tr.mhdc', level_pengguna:4, status_akun:'Aktif'},
+  // Divisi Operasional
+  {id_pengguna:'DOP-001', id_peran:4, id_cabang:2, nama_lengkap:'Divisi Operasional Perawat', nomor_induk:'MHDC-DOP-001', email:'opsperawat@mhdc.id', username:'dop.mhdc', level_pengguna:4, status_akun:'Aktif'},
+];
+
+const profilKepegawaian = [
+  {id_pengguna:'PG-001', jenis_hubungan_kerja:'Karyawan Tetap', status_kepegawaian:'Aktif', tanggal_bergabung_mhdc:'2024-08-15', tanggal_mulai_cabang_saat_ini:'2024-08-15', tanggal_mulai_level_pengguna:'2024-08-15'},
+  {id_pengguna:'PG-014', jenis_hubungan_kerja:'Karyawan Tetap', status_kepegawaian:'Aktif', tanggal_bergabung_mhdc:'2025-02-01', tanggal_mulai_cabang_saat_ini:'2025-02-01', tanggal_mulai_level_pengguna:'2025-02-01'},
+  {id_pengguna:'MT-003', jenis_hubungan_kerja:'Karyawan Tetap', status_kepegawaian:'Aktif', tanggal_bergabung_mhdc:'2020-03-10', tanggal_mulai_cabang_saat_ini:'2022-07-01', tanggal_mulai_level_pengguna:'2022-07-01'},
+];
+
+const mentor = [
+  {id_pengguna:'MT-003', tanggal_mulai_mentor:'2022-07-01', status_mentor:'Aktif'},
+  {id_pengguna:'MT-005', tanggal_mulai_mentor:'2021-04-15', status_mentor:'Aktif'},
+  {id_pengguna:'MT-009', tanggal_mulai_mentor:'2023-01-20', status_mentor:'Aktif'},
+];
+
+const unitKompetensi = [
+  {id_unit:1, kode_unit:'Q.86TGM01.003.1', judul_unit:'Menyiapkan Ruang Pelayanan Kesehatan Gigi dan Mulut', deskripsi_unit:'Persiapan sarana & prasarana ruang pelayanan kesehatan gigi & mulut.', urutan_unit:1, status_unit:'Aktif'},
+  {id_unit:2, kode_unit:'Q.86TGM01.008.1', judul_unit:'Melakukan Sterilisasi Alat, Bahan dalam Rangka Pengendalian Infeksi', deskripsi_unit:'Sterilisasi alat & bahan untuk pengendalian infeksi.', urutan_unit:2, status_unit:'Aktif'},
+  {id_unit:3, kode_unit:'Q.86TGM01.009.1', judul_unit:'Melakukan Desinfeksi Dental Unit dalam Rangka Pengendalian Infeksi', deskripsi_unit:'Desinfeksi dental unit untuk pengendalian infeksi sebelum & sesudah tindakan.', urutan_unit:3, status_unit:'Aktif'},
+  {id_unit:4, kode_unit:'Q.86TGM02.013.1', judul_unit:'Melakukan Penilaian Risiko Karies', deskripsi_unit:'Penilaian risiko karies pada pasien.', urutan_unit:4, status_unit:'Aktif'},
+  {id_unit:5, kode_unit:'Q.86TGM02.023.1', judul_unit:'Melakukan Pembersihan Karang Gigi', deskripsi_unit:'Tindakan scaling untuk pembersihan karang gigi.', urutan_unit:5, status_unit:'Aktif'},
+  {id_unit:6, kode_unit:'Q.86TGM02.035.1', judul_unit:'Melakukan Tumpatan Sementara', deskripsi_unit:'Tumpatan sementara untuk perawatan gigi.', urutan_unit:6, status_unit:'Aktif'},
+  {id_unit:7, kode_unit:'Q.86TGM02.036.1', judul_unit:'Melakukan Tumpatan Permanen', deskripsi_unit:'Tumpatan permanen untuk restorasi gigi.', urutan_unit:7, status_unit:'Aktif'},
+  {id_unit:8, kode_unit:'Q.86TGM02.037.1', judul_unit:'Melakukan Pencabutan Gigi Susu Tanpa Penyulit', deskripsi_unit:'Pencabutan gigi susu tanpa komplikasi.', urutan_unit:8, status_unit:'Aktif'},
+  {id_unit:9, kode_unit:'Q.86TGM03.044.1', judul_unit:'Melakukan Kegiatan Kolaborasi pada Tindakan Medik Gigi Dasar', deskripsi_unit:'Kolaborasi tim pada tindakan medik gigi dasar.', urutan_unit:9, status_unit:'Aktif'},
+  {id_unit:10, kode_unit:'Q.86TGM03.045.1', judul_unit:'Melakukan Kegiatan Kolaborasi pada Tindakan Medik Gigi Spesialistik', deskripsi_unit:'Kolaborasi tim pada tindakan medik gigi spesialistik.', urutan_unit:10, status_unit:'Aktif'},
+];
+
+const elemenKompetensi = [
+  // Unit 1: Menyiapkan Ruang Pelayanan
+  {id_elemen:101, id_unit:1, kode_elemen:'E1', nama_elemen:'Menyiapkan prasarana ruang pelayanan kesehatan gigi dan mulut', urutan_elemen:1, status_elemen:'Aktif'},
+  {id_elemen:102, id_unit:1, kode_elemen:'E2', nama_elemen:'Menyiapkan sarana ruang pelayanan kesehatan gigi dan mulut', urutan_elemen:2, status_elemen:'Aktif'},
+  // Unit 2: Sterilisasi
+  {id_elemen:201, id_unit:2, kode_elemen:'E1', nama_elemen:'Menyiapkan ruangan dan peralatan', urutan_elemen:1, status_elemen:'Aktif'},
+  {id_elemen:202, id_unit:2, kode_elemen:'E2', nama_elemen:'Melakukan persiapan sterilisasi', urutan_elemen:2, status_elemen:'Aktif'},
+  {id_elemen:203, id_unit:2, kode_elemen:'E3', nama_elemen:'Melakukan sterilisasi', urutan_elemen:3, status_elemen:'Aktif'},
+  {id_elemen:204, id_unit:2, kode_elemen:'E4', nama_elemen:'Melakukan tahap akhir sterilisasi', urutan_elemen:4, status_elemen:'Aktif'},
+  // Unit 3: Desinfeksi Dental Unit
+  {id_elemen:301, id_unit:3, kode_elemen:'E1', nama_elemen:'Melakukan persiapan desinfeksi', urutan_elemen:1, status_elemen:'Aktif'},
+  {id_elemen:302, id_unit:3, kode_elemen:'E2', nama_elemen:'Melakukan prosedur desinfeksi', urutan_elemen:2, status_elemen:'Aktif'},
+  {id_elemen:303, id_unit:3, kode_elemen:'E3', nama_elemen:'Melakukan tahap akhir desinfeksi', urutan_elemen:3, status_elemen:'Aktif'},
+  // Unit 4: Penilaian Risiko Karies
+  {id_elemen:401, id_unit:4, kode_elemen:'E1', nama_elemen:'Melakukan tahap awal penilaian risiko karies', urutan_elemen:1, status_elemen:'Aktif'},
+  {id_elemen:402, id_unit:4, kode_elemen:'E2', nama_elemen:'Menyiapkan kondisi pasien/klien', urutan_elemen:2, status_elemen:'Aktif'},
+  {id_elemen:403, id_unit:4, kode_elemen:'E3', nama_elemen:'Melakukan prosedur penilaian risiko karies', urutan_elemen:3, status_elemen:'Aktif'},
+  // Unit 5: Pembersihan Karang Gigi
+  {id_elemen:501, id_unit:5, kode_elemen:'E1', nama_elemen:'Menyiapkan alat dan bahan', urutan_elemen:1, status_elemen:'Aktif'},
+  {id_elemen:502, id_unit:5, kode_elemen:'E2', nama_elemen:'Menyiapkan kondisi pasien/klien', urutan_elemen:2, status_elemen:'Aktif'},
+  {id_elemen:503, id_unit:5, kode_elemen:'E3', nama_elemen:'Melakukan tahap akhir pembersihan karang gigi', urutan_elemen:3, status_elemen:'Aktif'},
+  // Unit 6: Tumpatan Sementara
+  {id_elemen:601, id_unit:6, kode_elemen:'E1', nama_elemen:'Melakukan tahap awal tumpatan sementara', urutan_elemen:1, status_elemen:'Aktif'},
+  {id_elemen:602, id_unit:6, kode_elemen:'E2', nama_elemen:'Menyiapkan kondisi pasien/klien', urutan_elemen:2, status_elemen:'Aktif'},
+  {id_elemen:603, id_unit:6, kode_elemen:'E3', nama_elemen:'Melaksanakan tahap akhir tumpatan sementara', urutan_elemen:3, status_elemen:'Aktif'},
+  // Unit 7: Tumpatan Permanen
+  {id_elemen:701, id_unit:7, kode_elemen:'E1', nama_elemen:'Menyiapkan kondisi pasien/klien', urutan_elemen:1, status_elemen:'Aktif'},
+  {id_elemen:702, id_unit:7, kode_elemen:'E2', nama_elemen:'Melakukan tahap awal tumpatan permanen', urutan_elemen:2, status_elemen:'Aktif'},
+  {id_elemen:703, id_unit:7, kode_elemen:'E3', nama_elemen:'Melaksanakan tahap akhir tumpatan permanen', urutan_elemen:3, status_elemen:'Aktif'},
+  // Unit 8: Pencabutan Gigi Susu
+  {id_elemen:801, id_unit:8, kode_elemen:'E1', nama_elemen:'Menyiapkan kondisi pasien/klien', urutan_elemen:1, status_elemen:'Aktif'},
+  {id_elemen:802, id_unit:8, kode_elemen:'E2', nama_elemen:'Melakukan tahap awal pencabutan gigi susu tanpa penyulit', urutan_elemen:2, status_elemen:'Aktif'},
+  // Unit 9
+  {id_elemen:901, id_unit:9, kode_elemen:'E1', nama_elemen:'Melakukan tahap awal kegiatan kolaborasi pada tindakan medik gigi dasar', urutan_elemen:1, status_elemen:'Aktif'},
+  // Unit 10
+  {id_elemen:1001, id_unit:10, kode_elemen:'E1', nama_elemen:'Melakukan tahap awal kegiatan kolaborasi pada tindakan medik gigi spesialistik', urutan_elemen:1, status_elemen:'Aktif'},
+  {id_elemen:1002, id_unit:10, kode_elemen:'E2', nama_elemen:'Menyiapkan kondisi pasien/klien', urutan_elemen:2, status_elemen:'Aktif'},
+];
+
+// Roadmap: composite key (id_elemen + level_wajib)
+const roadmapKompetensi = [
+  {id_elemen:101, level_wajib:2, target_waktu_bulan:1, periode_evaluasi:'Bulanan', urutan_prioritas:1, status_roadmap:'Aktif', tanggal_berlaku_mulai:'2026-01-01', keterangan:'Wajib pada masa OJT bulan pertama'},
+  {id_elemen:102, level_wajib:3, target_waktu_bulan:2, periode_evaluasi:'Bulanan', urutan_prioritas:2, status_roadmap:'Aktif', tanggal_berlaku_mulai:'2026-01-01', keterangan:'Lanjutan setelah prasarana dikuasai'},
+  {id_elemen:201, level_wajib:3, target_waktu_bulan:2, periode_evaluasi:'Bulanan', urutan_prioritas:3, status_roadmap:'Aktif', tanggal_berlaku_mulai:'2026-01-01'},
+  {id_elemen:202, level_wajib:3, target_waktu_bulan:2, periode_evaluasi:'Bulanan', urutan_prioritas:4, status_roadmap:'Aktif', tanggal_berlaku_mulai:'2026-01-01'},
+  {id_elemen:203, level_wajib:3, target_waktu_bulan:3, periode_evaluasi:'Bulanan', urutan_prioritas:5, status_roadmap:'Aktif', tanggal_berlaku_mulai:'2026-01-01'},
+  {id_elemen:301, level_wajib:2, target_waktu_bulan:1, periode_evaluasi:'Bulanan', urutan_prioritas:6, status_roadmap:'Aktif', tanggal_berlaku_mulai:'2026-01-01'},
+  {id_elemen:302, level_wajib:2, target_waktu_bulan:1, periode_evaluasi:'Bulanan', urutan_prioritas:7, status_roadmap:'Aktif', tanggal_berlaku_mulai:'2026-01-01'},
+  {id_elemen:303, level_wajib:2, target_waktu_bulan:1, periode_evaluasi:'Bulanan', urutan_prioritas:8, status_roadmap:'Aktif', tanggal_berlaku_mulai:'2026-01-01'},
+  {id_elemen:401, level_wajib:2, target_waktu_bulan:2, periode_evaluasi:'Bulanan', urutan_prioritas:9, status_roadmap:'Aktif', tanggal_berlaku_mulai:'2026-01-01'},
+  {id_elemen:402, level_wajib:2, target_waktu_bulan:3, periode_evaluasi:'Bulanan', urutan_prioritas:10, status_roadmap:'Aktif', tanggal_berlaku_mulai:'2026-01-01'},
+  {id_elemen:403, level_wajib:4, target_waktu_bulan:5, periode_evaluasi:'Bulanan', urutan_prioritas:11, status_roadmap:'Aktif', tanggal_berlaku_mulai:'2026-01-01'},
+  {id_elemen:501, level_wajib:2, target_waktu_bulan:3, periode_evaluasi:'Bulanan', urutan_prioritas:12, status_roadmap:'Aktif', tanggal_berlaku_mulai:'2026-01-01'},
+  {id_elemen:502, level_wajib:2, target_waktu_bulan:3, periode_evaluasi:'Bulanan', urutan_prioritas:13, status_roadmap:'Aktif', tanggal_berlaku_mulai:'2026-01-01'},
+  {id_elemen:503, level_wajib:2, target_waktu_bulan:4, periode_evaluasi:'Bulanan', urutan_prioritas:14, status_roadmap:'Aktif', tanggal_berlaku_mulai:'2026-01-01'},
+  {id_elemen:601, level_wajib:2, target_waktu_bulan:4, periode_evaluasi:'Bulanan', urutan_prioritas:15, status_roadmap:'Aktif', tanggal_berlaku_mulai:'2026-01-01'},
+  {id_elemen:602, level_wajib:2, target_waktu_bulan:4, periode_evaluasi:'Bulanan', urutan_prioritas:16, status_roadmap:'Aktif', tanggal_berlaku_mulai:'2026-01-01'},
+  {id_elemen:603, level_wajib:4, target_waktu_bulan:5, periode_evaluasi:'Bulanan', urutan_prioritas:17, status_roadmap:'Aktif', tanggal_berlaku_mulai:'2026-01-01'},
+  {id_elemen:701, level_wajib:2, target_waktu_bulan:5, periode_evaluasi:'Bulanan', urutan_prioritas:18, status_roadmap:'Aktif', tanggal_berlaku_mulai:'2026-01-01'},
+  {id_elemen:702, level_wajib:2, target_waktu_bulan:5, periode_evaluasi:'Bulanan', urutan_prioritas:19, status_roadmap:'Aktif', tanggal_berlaku_mulai:'2026-01-01'},
+  {id_elemen:703, level_wajib:4, target_waktu_bulan:6, periode_evaluasi:'Bulanan', urutan_prioritas:20, status_roadmap:'Aktif', tanggal_berlaku_mulai:'2026-01-01'},
+  {id_elemen:801, level_wajib:2, target_waktu_bulan:5, periode_evaluasi:'Bulanan', urutan_prioritas:21, status_roadmap:'Aktif', tanggal_berlaku_mulai:'2026-01-01'},
+  {id_elemen:802, level_wajib:2, target_waktu_bulan:6, periode_evaluasi:'Bulanan', urutan_prioritas:22, status_roadmap:'Aktif', tanggal_berlaku_mulai:'2026-01-01'},
+  {id_elemen:901, level_wajib:3, target_waktu_bulan:4, periode_evaluasi:'Bulanan', urutan_prioritas:23, status_roadmap:'Aktif', tanggal_berlaku_mulai:'2026-01-01'},
+  {id_elemen:1001, level_wajib:3, target_waktu_bulan:6, periode_evaluasi:'Bulanan', urutan_prioritas:24, status_roadmap:'Aktif', tanggal_berlaku_mulai:'2026-01-01'},
+];
+
+// Progres composite key (id_pengguna + id_elemen + level_wajib)
+const progresKompetensi = [
+  // Siti Aulia (PG-001) Level 2
+  {id_pengguna:'PG-001', id_elemen:101, level_wajib:2, tanggal_mulai:'2026-01-05', tanggal_target:'2026-02-05', status_penguasaan:'Tuntas', persentase_progres:100, tanggal_aktivitas_terakhir:'2026-02-04 14:30', tanggal_selesai:'2026-02-04', catatan_progres:'Asesmen observasi prosedur lulus'},
+  {id_pengguna:'PG-001', id_elemen:301, level_wajib:2, tanggal_mulai:'2026-01-08', tanggal_target:'2026-02-08', status_penguasaan:'Tuntas', persentase_progres:100, tanggal_aktivitas_terakhir:'2026-02-07 11:00', tanggal_selesai:'2026-02-07'},
+  {id_pengguna:'PG-001', id_elemen:302, level_wajib:2, tanggal_mulai:'2026-01-10', tanggal_target:'2026-02-10', status_penguasaan:'Tuntas', persentase_progres:100, tanggal_aktivitas_terakhir:'2026-02-08 09:45'},
+  {id_pengguna:'PG-001', id_elemen:303, level_wajib:2, tanggal_mulai:'2026-01-12', tanggal_target:'2026-02-12', status_penguasaan:'Sedang Berjalan', persentase_progres:75, tanggal_aktivitas_terakhir:'2026-04-28 10:15'},
+  {id_pengguna:'PG-001', id_elemen:401, level_wajib:2, tanggal_mulai:'2026-02-01', tanggal_target:'2026-04-01', status_penguasaan:'Sedang Berjalan', persentase_progres:60, tanggal_aktivitas_terakhir:'2026-04-30 13:20'},
+  {id_pengguna:'PG-001', id_elemen:402, level_wajib:2, tanggal_mulai:'2026-03-01', tanggal_target:'2026-06-01', status_penguasaan:'Sedang Berjalan', persentase_progres:45, tanggal_aktivitas_terakhir:'2026-05-01 16:00'},
+  {id_pengguna:'PG-001', id_elemen:501, level_wajib:2, tanggal_mulai:'2026-03-10', tanggal_target:'2026-06-10', status_penguasaan:'Perlu Perbaikan', persentase_progres:55, tanggal_aktivitas_terakhir:'2026-05-02 10:30', catatan_progres:'Perlu perbaikan teknik scaling sektor posterior'},
+  {id_pengguna:'PG-001', id_elemen:502, level_wajib:2, tanggal_mulai:'2026-03-10', tanggal_target:'2026-06-10', status_penguasaan:'Sedang Berjalan', persentase_progres:40, tanggal_aktivitas_terakhir:'2026-05-02 10:30'},
+  {id_pengguna:'PG-001', id_elemen:503, level_wajib:2, tanggal_mulai:'2026-04-01', tanggal_target:'2026-07-01', status_penguasaan:'Belum Mulai', persentase_progres:0},
+  {id_pengguna:'PG-001', id_elemen:601, level_wajib:2, tanggal_mulai:'2026-04-01', tanggal_target:'2026-07-01', status_penguasaan:'Belum Mulai', persentase_progres:0},
+  {id_pengguna:'PG-001', id_elemen:602, level_wajib:2, tanggal_mulai:'2026-04-01', tanggal_target:'2026-07-01', status_penguasaan:'Belum Mulai', persentase_progres:0},
+  {id_pengguna:'PG-001', id_elemen:701, level_wajib:2, tanggal_mulai:'2026-05-01', tanggal_target:'2026-08-01', status_penguasaan:'Belum Mulai', persentase_progres:0},
+  {id_pengguna:'PG-001', id_elemen:702, level_wajib:2, tanggal_mulai:'2026-05-01', tanggal_target:'2026-08-01', status_penguasaan:'Belum Mulai', persentase_progres:0},
+  {id_pengguna:'PG-001', id_elemen:801, level_wajib:2, tanggal_mulai:'2026-05-01', tanggal_target:'2026-08-01', status_penguasaan:'Belum Mulai', persentase_progres:0},
+  {id_pengguna:'PG-001', id_elemen:802, level_wajib:2, tanggal_mulai:'2026-06-01', tanggal_target:'2026-09-01', status_penguasaan:'Belum Mulai', persentase_progres:0},
+  // Dinda
+  {id_pengguna:'PG-014', id_elemen:101, level_wajib:2, tanggal_mulai:'2026-02-15', tanggal_target:'2026-03-15', status_penguasaan:'Terlambat', persentase_progres:80, tanggal_aktivitas_terakhir:'2026-04-10 08:30'},
+  {id_pengguna:'PG-014', id_elemen:301, level_wajib:2, tanggal_mulai:'2026-02-20', tanggal_target:'2026-03-20', status_penguasaan:'Tuntas', persentase_progres:100, tanggal_aktivitas_terakhir:'2026-03-18 11:00', tanggal_selesai:'2026-03-18'},
+  {id_pengguna:'PG-014', id_elemen:302, level_wajib:2, tanggal_mulai:'2026-02-22', tanggal_target:'2026-03-22', status_penguasaan:'Sedang Berjalan', persentase_progres:65, tanggal_aktivitas_terakhir:'2026-04-30 14:00'},
+  {id_pengguna:'PG-014', id_elemen:401, level_wajib:2, tanggal_mulai:'2026-03-01', tanggal_target:'2026-05-01', status_penguasaan:'Perlu Perbaikan', persentase_progres:50, tanggal_aktivitas_terakhir:'2026-05-01 09:00'},
+  // Nadia (Level 3)
+  {id_pengguna:'PG-021', id_elemen:102, level_wajib:3, tanggal_mulai:'2026-01-10', tanggal_target:'2026-03-10', status_penguasaan:'Tuntas', persentase_progres:100, tanggal_aktivitas_terakhir:'2026-03-05 10:00', tanggal_selesai:'2026-03-05'},
+  {id_pengguna:'PG-021', id_elemen:201, level_wajib:3, tanggal_mulai:'2026-01-15', tanggal_target:'2026-03-15', status_penguasaan:'Tuntas', persentase_progres:100},
+  {id_pengguna:'PG-021', id_elemen:202, level_wajib:3, tanggal_mulai:'2026-02-01', tanggal_target:'2026-04-01', status_penguasaan:'Sedang Berjalan', persentase_progres:70},
+  {id_pengguna:'PG-021', id_elemen:203, level_wajib:3, tanggal_mulai:'2026-03-01', tanggal_target:'2026-05-01', status_penguasaan:'Sedang Berjalan', persentase_progres:50},
+  {id_pengguna:'PG-021', id_elemen:901, level_wajib:3, tanggal_mulai:'2026-04-01', tanggal_target:'2026-06-01', status_penguasaan:'Belum Mulai', persentase_progres:0},
+];
+
+const kontenPembelajaran = [
+  {id_konten:'KTN-2026-001', id_elemen:301, id_pengguna:'TR-001', judul_konten:'SOP Desinfeksi Dental Unit Pre-Tindakan', jenis_konten:'Modul Online Terstruktur', deskripsi:'Modul terstruktur 4 sesi: persiapan, prosedur, tahap akhir, dan kontrol mutu desinfeksi dental unit.', format_konten:'PDF + Video', level_tujuan:2, versi_konten:'v1.2', estimasi_durasi_menit:45, status_tinjauan:'Diterbitkan', tanggal_publikasi:'2026-01-15'},
+  {id_konten:'KTN-2026-002', id_elemen:302, id_pengguna:'TR-001', judul_konten:'Microlearning: Konsentrasi Larutan Desinfektan', jenis_konten:'Microlearning', deskripsi:'Pengingat singkat 5 menit tentang ratio dan kontak waktu larutan desinfektan.', format_konten:'Video', level_tujuan:2, versi_konten:'v1.0', estimasi_durasi_menit:5, status_tinjauan:'Diterbitkan', tanggal_publikasi:'2026-01-20'},
+  {id_konten:'KTN-2026-003', id_elemen:201, id_pengguna:'TR-001', judul_konten:'Checklist Sterilisasi Alat per Shift', jenis_konten:'Checklist', deskripsi:'Checklist operasional sterilisasi alat untuk perawat Level 3.', format_konten:'PDF', level_tujuan:3, versi_konten:'v2.0', estimasi_durasi_menit:10, status_tinjauan:'Diterbitkan', tanggal_publikasi:'2026-02-01'},
+  {id_konten:'KTN-2026-004', id_elemen:501, id_pengguna:'MT-003', judul_konten:'Variasi Kasus Scaling: Pasien dengan Periodontitis Awal', jenis_konten:'Variasi Kasus', deskripsi:'Dokumentasi variasi kasus scaling termasuk pendekatan sektor posterior pada pasien sensitif.', format_konten:'PDF', level_tujuan:2, versi_konten:'v1.0', estimasi_durasi_menit:25, status_tinjauan:'Diterbitkan', tanggal_publikasi:'2026-03-10'},
+  {id_konten:'KTN-2026-005', id_elemen:502, id_pengguna:'MT-005', judul_konten:'Decision Points: Memutuskan Lanjut/Tunda Scaling', jenis_konten:'Decision Points', deskripsi:'Panduan decision tree saat menghadapi pasien dengan tekanan darah tinggi atau riwayat alergi.', format_konten:'PDF', level_tujuan:2, versi_konten:'v1.1', estimasi_durasi_menit:15, status_tinjauan:'Disetujui', tanggal_publikasi:null},
+  {id_konten:'KTN-2026-006', id_elemen:601, id_pengguna:'MT-009', judul_konten:'Tindakan Korektif: Tumpatan Sementara Lepas <24 Jam', jenis_konten:'Tindakan Korektif/Penanganan Masalah', deskripsi:'Penanganan saat tumpatan sementara terlepas dalam 24 jam pasca tindakan.', format_konten:'PDF + Foto', level_tujuan:2, versi_konten:'v1.0', estimasi_durasi_menit:20, status_tinjauan:'Ditinjau', tanggal_publikasi:null},
+  {id_konten:'KTN-2026-007', id_elemen:401, id_pengguna:'TR-001', judul_konten:'Modul Penilaian Risiko Karies — Bagian Awal', jenis_konten:'Modul Online Terstruktur', deskripsi:'Pengantar metode penilaian risiko karies anak vs dewasa.', format_konten:'PDF + Video', level_tujuan:2, versi_konten:'v1.0', estimasi_durasi_menit:35, status_tinjauan:'Draft', tanggal_publikasi:null},
+  {id_konten:'KTN-2026-008', id_elemen:701, id_pengguna:'TR-001', judul_konten:'Microlearning: Persiapan Pasien Sebelum Tumpatan Permanen', jenis_konten:'Microlearning', deskripsi:'Tips komunikasi & penjelasan ke pasien sebelum prosedur tumpatan permanen.', format_konten:'Video', level_tujuan:2, versi_konten:'v1.0', estimasi_durasi_menit:7, status_tinjauan:'Diterbitkan', tanggal_publikasi:'2026-04-12'},
+];
+
+const diskusiKasus = [
+  {id_diskusi_kasus:'DK-2026-008', id_elemen:501, id_pengguna_pembuat:'MT-003', tanggal_diskusi:'2026-04-22', judul_kasus:'Pasien dengan Karang Gigi Tebal di Sektor Lingual Bawah', uraian_kasus:'Pasien dewasa, kalkulus subgingiva tebal di rahang bawah lingual, gusi mudah berdarah saat probing.', level_tujuan:2, pertanyaan_pemantik:'Bagaimana strategi scaling untuk meminimalkan trauma jaringan? Kapan tindakan dihentikan dan dirujuk ke dokter gigi?', jumlah_peserta:8, ringkasan_pembahasan:'Diskusi mencakup teknik adaptasi instrumen, kontrol perdarahan, dan kriteria rujukan.', status_diskusi:'Selesai'},
+  {id_diskusi_kasus:'DK-2026-011', id_elemen:601, id_pengguna_pembuat:'TR-001', tanggal_diskusi:'2026-05-06', judul_kasus:'Tumpatan Sementara pada Anak yang Tidak Kooperatif', uraian_kasus:'Anak usia 5 tahun, terdapat karies media gigi 84, tidak kooperatif, ibu cemas.', level_tujuan:2, pertanyaan_pemantik:'Pendekatan komunikasi mana yang paling efektif? Bagaimana adaptasi teknik tumpatan sementara saat kerjasama pasien rendah?', jumlah_peserta:0, ringkasan_pembahasan:'', status_diskusi:'Terjadwal'},
+  {id_diskusi_kasus:'DK-2026-009', id_elemen:301, id_pengguna_pembuat:'MT-005', tanggal_diskusi:'2026-04-28', judul_kasus:'Desinfeksi Dental Unit pada Jadwal Padat', uraian_kasus:'Cabang dengan slot pasien <20 menit antar tindakan, bagaimana memastikan SOP desinfeksi tidak terlewat?', level_tujuan:2, pertanyaan_pemantik:'Apa langkah desinfeksi yang tidak boleh dipadatkan? Bagaimana menjaga kontak waktu cairan?', jumlah_peserta:12, ringkasan_pembahasan:'Disepakati prioritas titik kontak tinggi & checklist mini.', status_diskusi:'Selesai'},
+];
+
+const mentoringSesi = [
+  {id_mentoring:'MTR-2026-021', id_mentor:'MT-005', id_peserta:'PG-001', id_elemen:501, tanggal_rencana:'2026-05-05', tanggal_realisasi:null, durasi_menit:60, topik_mentoring:'Teknik scaling sektor posterior — perbaikan setelah asesmen', status_mentoring:'Terjadwal', tindak_lanjut:'Reasesmen observasi prosedur 14 hari kemudian'},
+  {id_mentoring:'MTR-2026-022', id_mentor:'MT-005', id_peserta:'PG-001', id_elemen:401, tanggal_rencana:'2026-04-25', tanggal_realisasi:'2026-04-25', durasi_menit:45, topik_mentoring:'Penilaian risiko karies — bagian awal', status_mentoring:'Terlaksana', ringkasan_pembahasan:'Diskusikan kriteria DMF-T dan kategori risiko. Praktik pengisian form di pasien simulasi.', tindak_lanjut:'Lanjut ke prosedur lengkap di sesi berikutnya'},
+  {id_mentoring:'MTR-2026-019', id_mentor:'MT-003', id_peserta:'PG-021', id_elemen:202, tanggal_rencana:'2026-04-30', tanggal_realisasi:'2026-04-30', durasi_menit:50, topik_mentoring:'Persiapan sterilisasi — alur kerja saat shift padat', status_mentoring:'Terlaksana'},
+  {id_mentoring:'MTR-2026-024', id_mentor:'MT-009', id_peserta:'PG-014', id_elemen:302, tanggal_rencana:'2026-05-08', tanggal_realisasi:null, durasi_menit:60, topik_mentoring:'Konsistensi prosedur desinfeksi — pendalaman', status_mentoring:'Terjadwal'},
+];
+
+const aturanAsesmen = [
+  {id_aturan_asesmen:'ASM-RULE-014', id_elemen:501, metode_asesmen:'Observasi Prosedur', instrumen_asesmen:'Checklist Observasi Scaling v2', ambang_kelulusan:'80%', wajib_bukti:true, periode_evaluasi:'Bulanan'},
+  {id_aturan_asesmen:'ASM-RULE-015', id_elemen:301, metode_asesmen:'Checklist Observasi Prosedur', instrumen_asesmen:'Checklist Desinfeksi Dental Unit', ambang_kelulusan:'85%', wajib_bukti:true, periode_evaluasi:'Bulanan'},
+  {id_aturan_asesmen:'ASM-RULE-016', id_elemen:401, metode_asesmen:'Asesmen Berbasis Kasus', instrumen_asesmen:'Form Kasus Penilaian Risiko Karies', ambang_kelulusan:'Memenuhi', wajib_bukti:true, periode_evaluasi:'Bulanan'},
+  {id_aturan_asesmen:'ASM-RULE-017', id_elemen:101, metode_asesmen:'Kuis Pemahaman Kompetensi', instrumen_asesmen:'Kuis 10 soal — Persiapan Ruang Pelayanan', ambang_kelulusan:'70%', wajib_bukti:false, periode_evaluasi:'Sekali'},
+  {id_aturan_asesmen:'ASM-RULE-018', id_elemen:602, metode_asesmen:'Observasi Interaksi Klinis Singkat', instrumen_asesmen:'Form OIKS — Komunikasi Pasien Tumpatan Sementara', ambang_kelulusan:'Memenuhi', wajib_bukti:true, periode_evaluasi:'Bulanan'},
+];
+
+const hasilAsesmen = [
+  {id_hasil_asesmen:'ASM-2026-103', id_aturan_asesmen:'ASM-RULE-014', id_pengguna_dinilai:'PG-001', id_pengguna_penilai:'MT-005', upaya_ke:1, tanggal_asesmen:'2026-05-02', skor_asesmen:'72%', status_hasil_asesmen:'Perlu Perbaikan', catatan_penilaian:'Adaptasi instrumen di posterior masih kurang konsisten', komentar_mentor:'Latih kembali grip Modified Pen + tekanan apical 2 minggu', tindak_lanjut:'Mentoring tambahan + reasesmen', tanggal_batas_perbaikan:'2026-05-20'},
+  {id_hasil_asesmen:'ASM-2026-101', id_aturan_asesmen:'ASM-RULE-015', id_pengguna_dinilai:'PG-001', id_pengguna_penilai:'MT-005', upaya_ke:1, tanggal_asesmen:'2026-02-07', skor_asesmen:'92%', status_hasil_asesmen:'Memenuhi', komentar_mentor:'Konsistensi alur sudah baik, perhatikan kontak waktu larutan'},
+  {id_hasil_asesmen:'ASM-2026-099', id_aturan_asesmen:'ASM-RULE-017', id_pengguna_dinilai:'PG-001', id_pengguna_penilai:'TR-001', upaya_ke:1, tanggal_asesmen:'2026-02-04', skor_asesmen:'85%', status_hasil_asesmen:'Memenuhi'},
+  {id_hasil_asesmen:'ASM-2026-105', id_aturan_asesmen:'ASM-RULE-016', id_pengguna_dinilai:'PG-014', id_pengguna_penilai:'MT-009', upaya_ke:1, tanggal_asesmen:'2026-05-01', skor_asesmen:'Belum Memenuhi', status_hasil_asesmen:'Perlu Perbaikan', komentar_mentor:'Klasifikasi risiko karies belum tepat, perdalam kriteria'},
+];
+
+const buktiPembelajaran = [
+  {id_bukti_pembelajaran:'BKT-2026-055', id_pengguna_pengunggah:'PG-001', id_elemen:301, jenis_bukti:'Foto', nama_bukti:'Foto Prosedur Desinfeksi Dental Unit — sesi pagi', lokasi_file:'/uploads/bkt-055.jpg', tanggal_unggah:'2026-02-07 10:45'},
+  {id_bukti_pembelajaran:'BKT-2026-058', id_pengguna_pengunggah:'PG-001', id_elemen:401, jenis_bukti:'Dokumen', nama_bukti:'Form Penilaian Risiko Karies — Pasien Simulasi', lokasi_file:'/uploads/bkt-058.pdf', tanggal_unggah:'2026-04-25 15:20'},
+  {id_bukti_pembelajaran:'BKT-2026-062', id_pengguna_pengunggah:'PG-001', id_elemen:501, jenis_bukti:'Video', nama_bukti:'Video Praktik Scaling — Sesi Mentoring', lokasi_file:'/uploads/bkt-062.mp4', tanggal_unggah:'2026-05-02 11:00'},
+  {id_bukti_pembelajaran:'BKT-2026-064', id_pengguna_pengunggah:'PG-014', id_elemen:302, jenis_bukti:'Lampiran', nama_bukti:'Worksheet Prosedur Desinfeksi', lokasi_file:'/uploads/bkt-064.pdf', tanggal_unggah:'2026-04-30 14:30'},
+];
+
+const sumberBukti = [
+  {id_bukti_sumber:1, id_bukti_pembelajaran:'BKT-2026-055', jenis_sumber:'Asesmen', id_sumber:'ASM-2026-101'},
+  {id_bukti_sumber:2, id_bukti_pembelajaran:'BKT-2026-058', jenis_sumber:'Mentoring', id_sumber:'MTR-2026-022'},
+  {id_bukti_sumber:3, id_bukti_pembelajaran:'BKT-2026-062', jenis_sumber:'Asesmen', id_sumber:'ASM-2026-103'},
+  {id_bukti_sumber:4, id_bukti_pembelajaran:'BKT-2026-064', jenis_sumber:'Belajar Mandiri', id_sumber:'KTN-2026-001'},
+];
+
+const riwayatAktivitas = [
+  {id_aktivitas:1, id_pengguna:'PG-001', jenis_aktivitas:'Login', nama_modul:'Autentikasi', deskripsi_aktivitas:'Login berhasil', status_aktivitas:'Sukses', waktu_aktivitas:'2026-05-03 08:15'},
+  {id_aktivitas:2, id_pengguna:'MT-005', jenis_aktivitas:'Input Asesmen', nama_modul:'Asesmen', nama_entitas_referensi:'Hasil Asesmen Kompetensi', id_entitas_referensi:'ASM-2026-103', deskripsi_aktivitas:'Input hasil asesmen scaling untuk PG-001 — Perlu Perbaikan', status_aktivitas:'Sukses', waktu_aktivitas:'2026-05-02 11:30'},
+  {id_aktivitas:3, id_pengguna:'TR-001', jenis_aktivitas:'Publikasi Konten', nama_modul:'Konten Pembelajaran', nama_entitas_referensi:'Konten Pembelajaran', id_entitas_referensi:'KTN-2026-008', deskripsi_aktivitas:'Konten KTN-2026-008 dipublikasikan', status_aktivitas:'Sukses', waktu_aktivitas:'2026-04-12 14:00', ringkasan_nilai_sebelum:'Status: Disetujui', ringkasan_nilai_sesudah:'Status: Diterbitkan'},
+  {id_aktivitas:4, id_pengguna:'DOP-001', jenis_aktivitas:'Update Roadmap', nama_modul:'Roadmap Kompetensi', nama_entitas_referensi:'Roadmap Kompetensi', id_entitas_referensi:'E501-L2', deskripsi_aktivitas:'Update target_waktu_bulan elemen 501 level 2', status_aktivitas:'Sukses', waktu_aktivitas:'2026-04-15 10:20', ringkasan_nilai_sebelum:'target_waktu_bulan: 4', ringkasan_nilai_sesudah:'target_waktu_bulan: 3'},
+  {id_aktivitas:5, id_pengguna:'PG-001', jenis_aktivitas:'Upload Bukti', nama_modul:'Evidence', nama_entitas_referensi:'Bukti Pembelajaran', id_entitas_referensi:'BKT-2026-062', deskripsi_aktivitas:'Upload bukti pembelajaran video scaling', status_aktivitas:'Sukses', waktu_aktivitas:'2026-05-02 11:00'},
+  {id_aktivitas:6, id_pengguna:'PG-014', jenis_aktivitas:'Login', nama_modul:'Autentikasi', deskripsi_aktivitas:'Login gagal — password salah', status_aktivitas:'Gagal', waktu_aktivitas:'2026-05-03 09:02'},
+];
+
+/* =================== STATE =================== */
+const STATUS_PROGRES = ['Belum Mulai','Sedang Berjalan','Tuntas','Perlu Perbaikan','Terlambat'];
+const ROLE_LABEL = {PERAWAT:'Perawat Gigi', MENTOR:'Mentor Perawat', TRAINING:'Tim Training', OPERASIONAL:'Divisi Operasional Perawat'};
+const ROLE_USER = {PERAWAT:'PG-001', MENTOR:'MT-005', TRAINING:'TR-001', OPERASIONAL:'DOP-001'};
+const ROLE_ID = {PERAWAT:1, MENTOR:2, TRAINING:3, OPERASIONAL:4};
+
+const state = {
+  loggedIn:false,
+  role:'PERAWAT',
+  view:'dashboard',
+  user:null,
+  notifs:[
+    {t:'Hasil asesmen baru', d:'Mentor Maya Kartika menilai kompetensi Pembersihan Karang Gigi — Perlu Perbaikan', when:'2 jam lalu', icon:'📝'},
+    {t:'Mentoring terjadwal', d:'Sesi mentoring scaling dijadwalkan 5 Mei 2026 pukul 14.00', when:'kemarin', icon:'📅'},
+    {t:'Konten baru tersedia', d:'Microlearning "Persiapan Pasien Sebelum Tumpatan Permanen" dipublikasikan', when:'2 hari lalu', icon:'📚'},
+  ],
+};
+
+/* =================== NAV CONFIG (role-aware) =================== */
+const NAV = [
+  {key:'dashboard', label:'Dashboard', icon:'🏠', roles:['PERAWAT','MENTOR','TRAINING','OPERASIONAL']},
+  {key:'roadmap', label:'Roadmap Kompetensi', icon:'🧭', roles:['PERAWAT','OPERASIONAL']},
+  {key:'framework', label:'Competency Framework', icon:'📐', roles:['OPERASIONAL']},
+  {key:'konten', label:'Konten Pembelajaran', icon:'📚', roles:['PERAWAT','TRAINING']},
+  {key:'praktik', label:'Pengetahuan Praktik', icon:'💡', roles:['MENTOR','TRAINING']},
+  {key:'diskusi', label:'Diskusi Kasus', icon:'💬', roles:['PERAWAT','MENTOR','TRAINING']},
+  {key:'mentoring', label:'Mentoring', icon:'🤝', roles:['PERAWAT','MENTOR','TRAINING']},
+  {key:'asesmen', label:'Asesmen', icon:'✅', roles:['PERAWAT','MENTOR','TRAINING']},
+  {key:'evidence', label:'Evidence & Portofolio', icon:'📁', roles:['PERAWAT','MENTOR']},
+  {key:'monitoring', label:'Monitoring Progres', icon:'📊', roles:['PERAWAT','MENTOR','TRAINING','OPERASIONAL']},
+  {key:'laporan', label:'Laporan', icon:'📄', roles:['TRAINING','OPERASIONAL']},
+  {key:'master', label:'Data Master', icon:'🗂️', roles:['OPERASIONAL']},
+  {key:'log', label:'Riwayat Aktivitas', icon:'🕘', roles:['TRAINING','OPERASIONAL']},
+];
+
+/* =================== HELPERS =================== */
+const $ = sel => document.querySelector(sel);
+const $$ = sel => document.querySelectorAll(sel);
+function getU(id){return pengguna.find(u=>u.id_pengguna===id)}
+function getCabang(id){return cabang.find(c=>c.id_cabang===id)}
+function getUnit(id){return unitKompetensi.find(u=>u.id_unit===id)}
+function getElemen(id){return elemenKompetensi.find(e=>e.id_elemen===id)}
+function getRoadmap(id_elemen, level_wajib){return roadmapKompetensi.find(r=>r.id_elemen===id_elemen && r.level_wajib===level_wajib)}
+function getProgresUser(uid){return progresKompetensi.filter(p=>p.id_pengguna===uid)}
+function statusChip(s){
+  const map={
+    'Tuntas':'c-teal','Memenuhi':'c-teal','Sukses':'c-teal','Aktif':'c-teal','Tersedia':'c-teal','Diterbitkan':'c-teal','Terlaksana':'c-teal','Selesai':'c-teal',
+    'Sedang Berjalan':'c-blue','Ditinjau':'c-blue','Disetujui':'c-blue','Berlangsung':'c-blue',
+    'Perlu Perbaikan':'c-amber','Draft':'c-gray','Terjadwal':'c-blue','Ditunda':'c-amber','Belum Mulai':'c-gray','Diarsipkan':'c-gray','Nonaktif':'c-gray','Pasif':'c-gray',
+    'Belum Tuntas':'c-red','Terlambat':'c-red','Gagal':'c-red',
+  };
+  return `<span class="chip ${map[s]||'c-gray'}">${s}</span>`;
+}
+function levelChip(lv){return `<span class="chip c-violet no-dot">L${lv}</span>`}
+function pbar(p, cls=''){
+  let c=cls; if(!c){if(p>=80)c='teal';else if(p>=50)c='';else if(p>0)c='amber';else c='gray';}
+  return `<div class="pbar ${c}" title="${p}%"><div style="width:${p}%"></div></div>`;
+}
+function fmtDate(d){if(!d)return '—';return d.replace('T',' ').slice(0,16)}
+function newId(prefix){return `${prefix}-${Math.floor(Math.random()*900+100)}`}
+
+function toast(msg, type='success'){
+  const w=$('#toastWrap');
+  const t=document.createElement('div');
+  t.className=`toast ${type}`;
+  t.innerHTML=`<span>${type==='success'?'✓':type==='warn'?'⚠':type==='error'?'✕':'ℹ'}</span><span>${msg}</span>`;
+  w.appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';setTimeout(()=>t.remove(),200)},2800);
+}
+
+/* =================== AUTH =================== */
+function attemptLogin(){
+  const u=$('#loginUser').value.trim();
+  const p=$('#loginPass').value;
+  if(!u||!p){$('#loginError').classList.add('show');$('#loginError').textContent='Username dan password harus diisi.';return}
+  const user = pengguna.find(x=>x.username===u);
+  if(!user){$('#loginError').classList.add('show');$('#loginError').textContent='Username atau password tidak sesuai. Coba gunakan login cepat di bawah.';return}
+  // map role
+  const roleKey = Object.keys(ROLE_ID).find(k=>ROLE_ID[k]===user.id_peran);
+  doLogin(roleKey);
+}
+function quickLogin(roleKey){doLogin(roleKey)}
+function doLogin(roleKey){
+  state.loggedIn=true;
+  state.role=roleKey;
+  state.user = getU(ROLE_USER[roleKey]);
+  state.view='dashboard';
+  $('#loginScreen').style.display='none';
+  $('#app').classList.add('show');
+  renderShell();
+  toast(`Selamat datang, ${state.user.nama_lengkap}`,'success');
+}
+function logout(){
+  state.loggedIn=false;
+  $('#app').classList.remove('show');
+  $('#loginScreen').style.display='grid';
+  $('#loginUser').value='';$('#loginPass').value='';$('#loginError').classList.remove('show');
+}
+
+/* =================== SHELL =================== */
+function renderShell(){
+  // role switcher
+  const sw=$('#roleSwitch');
+  sw.innerHTML = Object.keys(ROLE_LABEL).map(k=>`<option value="${k}" ${k===state.role?'selected':''}>${ROLE_LABEL[k]}</option>`).join('');
+  // me
+  const u = state.user;
+  $('#meName').textContent = u.nama_lengkap;
+  $('#meRole').textContent = ROLE_LABEL[state.role];
+  const initials = u.nama_lengkap.split(' ').slice(0,2).map(x=>x[0]).join('').toUpperCase();
+  $('#meAvatar').textContent = initials;
+  // nav
+  const navItems = NAV.filter(n=>n.roles.includes(state.role));
+  $('#navWrap').innerHTML = `
+    <div class="sb-section">Menu Utama</div>
+    <ul class="nav">
+      ${navItems.map(n=>`<li><a href="#" data-view="${n.key}" class="${state.view===n.key?'active':''}" onclick="event.preventDefault();go('${n.key}')"><span class="ico">${n.icon}</span>${n.label}${n.key==='asesmen'&&state.role==='MENTOR'?'<span class="badge">2</span>':''}</a></li>`).join('')}
+    </ul>
+    <div class="sb-section">Akses</div>
+    <ul class="nav">
+      <li><a href="#" onclick="event.preventDefault();openProfile()"><span class="ico">👤</span>Profil Saya</a></li>
+      <li><a href="#" onclick="event.preventDefault();toast('Dokumentasi & panduan akan segera tersedia','warn')"><span class="ico">❓</span>Bantuan</a></li>
+      <li><a href="#" onclick="event.preventDefault();logout()"><span class="ico">⎋</span>Keluar</a></li>
+    </ul>
+  `;
+  renderView();
+}
+function go(view){state.view=view;renderShell()}
+function switchRole(r){
+  state.role=r;
+  state.user=getU(ROLE_USER[r]);
+  // ensure view valid for role
+  const allowed = NAV.filter(n=>n.roles.includes(r)).map(n=>n.key);
+  if(!allowed.includes(state.view)) state.view='dashboard';
+  renderShell();
+  toast(`Beralih ke peran ${ROLE_LABEL[r]}`,'success');
+}
+function toggleTheme(){
+  const cur = document.documentElement.getAttribute('data-theme');
+  document.documentElement.setAttribute('data-theme', cur==='dark'?'':'dark');
+}
+function openProfile(){
+  const u = state.user;
+  const cb = getCabang(u.id_cabang);
+  openDrawer({
+    title:u.nama_lengkap,
+    sub:`${ROLE_LABEL[state.role]} · ${cb?.nama_cabang||'-'}`,
+    body:`
+      <dl class="kv">
+        <dt>ID Pengguna</dt><dd class="mono">${u.id_pengguna}</dd>
+        <dt>Nomor Induk</dt><dd>${u.nomor_induk}</dd>
+        <dt>Username</dt><dd>${u.username}</dd>
+        <dt>Email</dt><dd>${u.email}</dd>
+        <dt>Peran</dt><dd>${ROLE_LABEL[state.role]}</dd>
+        <dt>Cabang</dt><dd>${cb?.nama_cabang} (${cb?.kode_cabang})</dd>
+        <dt>Level Pengguna</dt><dd>${levelChip(u.level_pengguna)}</dd>
+        <dt>Status Akun</dt><dd>${statusChip(u.status_akun)}</dd>
+      </dl>
+    `,
+    foot:`<button class="btn" onclick="closeDrawer()">Tutup</button>`,
+  });
+}
+function openNotifs(){
+  openDrawer({
+    title:'Notifikasi',
+    sub:`${state.notifs.length} notifikasi terbaru`,
+    body: state.notifs.map(n=>`
+      <div style="display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)">
+        <div style="width:34px;height:34px;border-radius:8px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-size:16px;flex-shrink:0">${n.icon}</div>
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:13px">${n.t}</div>
+          <div style="color:var(--ink-2);font-size:12px;margin-top:2px;line-height:1.45">${n.d}</div>
+          <div style="color:var(--ink-3);font-size:11px;margin-top:4px">${n.when}</div>
+        </div>
+      </div>
+    `).join(''),
+    foot:`<button class="btn" onclick="closeDrawer()">Tutup</button><button class="btn btn-primary" onclick="closeDrawer();toast('Semua notifikasi ditandai dibaca','success')">Tandai semua dibaca</button>`,
+  });
+}
+
+/* =================== VIEW ROUTER =================== */
+function renderView(){
+  const labelMap = NAV.find(n=>n.key===state.view)?.label || 'Dashboard';
+  $('#crumb').innerHTML = `<b>${labelMap}</b> · ${ROLE_LABEL[state.role]}`;
+  const root = $('#viewRoot');
+  switch(state.view){
+    case 'dashboard': root.innerHTML = renderDashboard(); break;
+    case 'roadmap': root.innerHTML = (state.role==='OPERASIONAL'?renderRoadmapManage():renderRoadmapLearner()); break;
+    case 'framework': root.innerHTML = renderFramework(); break;
+    case 'konten': root.innerHTML = renderKonten(); break;
+    case 'praktik': root.innerHTML = renderPraktik(); break;
+    case 'diskusi': root.innerHTML = renderDiskusi(); break;
+    case 'mentoring': root.innerHTML = renderMentoring(); break;
+    case 'asesmen': root.innerHTML = renderAsesmen(); break;
+    case 'evidence': root.innerHTML = renderEvidence(); break;
+    case 'monitoring': root.innerHTML = renderMonitoring(); break;
+    case 'laporan': root.innerHTML = renderLaporan(); break;
+    case 'master': root.innerHTML = renderMaster(); break;
+    case 'log': root.innerHTML = renderLog(); break;
+    default: root.innerHTML = '<div class="empty"><div class="em-ic">📭</div><div class="em-t">Halaman belum tersedia</div></div>';
+  }
+  // bind any state-dependent things
+}
+
+/* =================== DASHBOARDS =================== */
+function renderDashboard(){
+  if(state.role==='PERAWAT') return dashPerawat();
+  if(state.role==='MENTOR') return dashMentor();
+  if(state.role==='TRAINING') return dashTraining();
+  if(state.role==='OPERASIONAL') return dashOperasional();
+}
+
+function dashPerawat(){
+  const u = state.user;
+  const cb = getCabang(u.id_cabang);
+  const myProg = getProgresUser(u.id_pengguna);
+  const tuntas = myProg.filter(p=>p.status_penguasaan==='Tuntas').length;
+  const total = myProg.length;
+  const pct = total? Math.round(tuntas/total*100):0;
+  const overdue = myProg.filter(p=>p.status_penguasaan==='Terlambat'||p.status_penguasaan==='Perlu Perbaikan').length;
+  const inProg = myProg.filter(p=>p.status_penguasaan==='Sedang Berjalan').length;
+  const pendingAsm = hasilAsesmen.filter(h=>h.id_pengguna_dinilai===u.id_pengguna && h.status_hasil_asesmen==='Perlu Perbaikan').length;
+  const myEvid = buktiPembelajaran.filter(b=>b.id_pengguna_pengunggah===u.id_pengguna).length;
+  // priorities (current month / sedang berjalan / perlu perbaikan)
+  const priorities = myProg.filter(p=>['Sedang Berjalan','Perlu Perbaikan','Terlambat'].includes(p.status_penguasaan)).slice(0,5);
+  const upcomingMentor = mentoringSesi.filter(m=>m.id_peserta===u.id_pengguna && m.status_mentoring==='Terjadwal');
+  const lastFeedback = hasilAsesmen.filter(h=>h.id_pengguna_dinilai===u.id_pengguna).sort((a,b)=>(b.tanggal_asesmen||'').localeCompare(a.tanggal_asesmen||''))[0];
+
+  return `
+    ${pageH('Halo, '+u.nama_lengkap.split(' ')[0]+' 👋', `Berikut ringkasan progres pembelajaran Anda di ${cb?.nama_cabang}. Fokus bulan ini pada kompetensi prioritas yang sedang berjalan.`)}
+    <div class="seci-banner">
+      <div class="seci"><div class="sk">SECI · Internalization</div><div class="st">Akses Modul Pembelajaran</div><div class="sd">Modul terstruktur, microlearning, dan checklist sesuai kompetensi Anda.</div></div>
+      <div class="seci"><div class="sk">SECI · Socialization</div><div class="st">Mentoring & Diskusi Kasus</div><div class="sd">Belajar langsung dari mentor & senior melalui mentoring dan case discussion.</div></div>
+      <div class="seci"><div class="sk">SECI · Externalization</div><div class="st">Pengetahuan Praktik</div><div class="sd">Pelajari variasi kasus, tindakan korektif, dan decision points dari pengalaman senior.</div></div>
+      <div class="seci"><div class="sk">SECI · Combination</div><div class="st">Roadmap & Standar</div><div class="sd">Roadmap kompetensi & standar SKK terpadu dalam satu jalur belajar.</div></div>
+    </div>
+    <div class="grid gc-4 mb-4">
+      ${stat('Progres Total',`${pct}%`,`${tuntas} dari ${total} elemen`,'📈','')}
+      ${stat('Sedang Berjalan',inProg,'kompetensi aktif','▶','t-violet')}
+      ${stat('Perlu Perbaikan',overdue,'butuh tindak lanjut','⚠','t-amber')}
+      ${stat('Bukti Diunggah',myEvid,'evidence di portofolio','📁','t-teal')}
+    </div>
+    <div class="grid gc-3">
+      <div class="card" style="grid-column:span 2">
+        <div class="card-h"><div><h3>Kompetensi Prioritas Bulan Ini</h3><div class="sub">Fokus pada Sedang Berjalan & Perlu Perbaikan</div></div>
+          <button class="btn btn-sm" onclick="go('roadmap')">Lihat Roadmap →</button></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Kompetensi</th><th>Level</th><th>Target</th><th>Progres</th><th>Status</th><th></th></tr></thead>
+            <tbody>${priorities.map(p=>{
+              const e=getElemen(p.id_elemen); const u2=getUnit(e.id_unit);
+              return `<tr class="clickable" onclick="openProgresDetail('${p.id_pengguna}',${p.id_elemen},${p.level_wajib})">
+                <td><b>${u2.judul_unit}</b><br><span class="text-xs text-mute">${e.nama_elemen}</span></td>
+                <td>${levelChip(p.level_wajib)}</td>
+                <td>${p.tanggal_target}</td>
+                <td>${pbar(p.persentase_progres)}<div class="text-xs text-mute mt-2">${p.persentase_progres}%</div></td>
+                <td>${statusChip(p.status_penguasaan)}</td>
+                <td><button class="btn btn-sm btn-ghost">→</button></td>
+              </tr>`;
+            }).join('')}</tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Mentoring Mendatang</h3></div>
+        ${upcomingMentor.length?upcomingMentor.map(m=>{
+          const mt=getU(m.id_mentor); const e=getElemen(m.id_elemen); const u2=getUnit(e.id_unit);
+          return `<div style="padding:10px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px">
+            <div class="row between mb-2"><span class="chip c-blue no-dot">${m.tanggal_rencana}</span>${statusChip(m.status_mentoring)}</div>
+            <div style="font-weight:600;font-size:12.5px">${m.topik_mentoring}</div>
+            <div class="text-xs text-mute mt-2">Mentor: ${mt.nama_lengkap} · ${m.durasi_menit} menit</div>
+            <div class="text-xs text-mute">Kompetensi: ${u2.judul_unit}</div>
+          </div>`;
+        }).join(''):'<div class="empty"><div class="em-ic">📅</div><div class="em-t">Belum ada mentoring terjadwal</div></div>'}
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Konten Direkomendasikan</h3><button class="btn btn-sm" onclick="go('konten')">Semua →</button></div>
+        ${kontenPembelajaran.filter(k=>k.status_tinjauan==='Diterbitkan').slice(0,3).map(k=>`
+          <div style="padding:10px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;cursor:pointer" onclick="openKontenDetail('${k.id_konten}')">
+            <div class="row between mb-2"><span class="chip c-blue no-dot">${k.jenis_konten}</span><span class="text-xs text-mute">⏱ ${k.estimasi_durasi_menit}m</span></div>
+            <div style="font-weight:600;font-size:12.5px;line-height:1.35">${k.judul_konten}</div>
+            <div class="text-xs text-mute mt-2 mono">${k.id_konten} · ${k.versi_konten}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="card" style="grid-column:span 2">
+        <div class="card-h"><h3>Umpan Balik Mentor Terbaru</h3></div>
+        ${lastFeedback?(()=>{const r=aturanAsesmen.find(a=>a.id_aturan_asesmen===lastFeedback.id_aturan_asesmen);const e=getElemen(r.id_elemen);const u2=getUnit(e.id_unit);const m=getU(lastFeedback.id_pengguna_penilai);
+          return `<div class="hl-box ${lastFeedback.status_hasil_asesmen==='Memenuhi'?'success':'warn'}">
+            <div class="row between mb-2"><b>${u2.judul_unit}</b>${statusChip(lastFeedback.status_hasil_asesmen)}</div>
+            <div class="text-sm">${lastFeedback.komentar_mentor||lastFeedback.catatan_penilaian||'-'}</div>
+            <div class="text-xs text-mute mt-2">Oleh ${m.nama_lengkap} · ${lastFeedback.tanggal_asesmen} · Skor: ${lastFeedback.skor_asesmen}</div>
+            ${lastFeedback.tindak_lanjut?`<div class="text-xs mt-2"><b>Tindak lanjut:</b> ${lastFeedback.tindak_lanjut}${lastFeedback.tanggal_batas_perbaikan?` (batas ${lastFeedback.tanggal_batas_perbaikan})`:''}</div>`:''}
+          </div>`;
+        })():'<div class="empty"><div class="em-ic">📝</div><div class="em-t">Belum ada umpan balik</div></div>'}
+      </div>
+    </div>
+  `;
+}
+
+function dashMentor(){
+  const u = state.user;
+  const myMentees = mentoringSesi.filter(m=>m.id_mentor===u.id_pengguna).map(m=>m.id_peserta);
+  const uniqueMentees = [...new Set(myMentees)];
+  const pendingAsm = hasilAsesmen.filter(h=>h.id_pengguna_penilai===u.id_pengguna && h.status_hasil_asesmen==='Perlu Perbaikan').length;
+  const upcoming = mentoringSesi.filter(m=>m.id_mentor===u.id_pengguna && m.status_mentoring==='Terjadwal');
+  const evidValid = buktiPembelajaran.filter(b=>uniqueMentees.includes(b.id_pengguna_pengunggah)).length;
+  return `
+    ${pageH('Dashboard Mentor — '+u.nama_lengkap.split(' ')[0], 'Pantau perawat binaan, atur asesmen, dan dokumentasikan pengetahuan praktik.')}
+    <div class="grid gc-4 mb-4">
+      ${stat('Perawat Binaan',uniqueMentees.length,'aktif dibimbing','👥','t-violet')}
+      ${stat('Asesmen Pending',pendingAsm,'butuh follow-up','📝','t-amber')}
+      ${stat('Mentoring Mendatang',upcoming.length,'minggu ini','📅','')}
+      ${stat('Evidence Diterima',evidValid,'menunggu validasi','📁','t-teal')}
+    </div>
+    <div class="grid gc-2">
+      <div class="card">
+        <div class="card-h"><h3>Perawat Binaan Anda</h3><button class="btn btn-sm btn-primary" onclick="openMentoringForm()">+ Catat Mentoring</button></div>
+        <div class="tbl-wrap">
+          <table><thead><tr><th>Perawat</th><th>Cabang</th><th>Level</th><th>Progres</th><th></th></tr></thead><tbody>
+          ${uniqueMentees.map(uid=>{const p=getU(uid);if(!p)return'';const cb=getCabang(p.id_cabang);const prog=getProgresUser(uid);const avg=prog.length?Math.round(prog.reduce((s,x)=>s+x.persentase_progres,0)/prog.length):0;
+            return `<tr class="clickable" onclick="openMenteeDetail('${uid}')">
+              <td><div class="row"><div class="avatar">${p.nama_lengkap.split(' ').slice(0,2).map(x=>x[0]).join('')}</div><div><b>${p.nama_lengkap}</b><div class="text-xs text-mute mono">${p.id_pengguna}</div></div></div></td>
+              <td>${cb?.nama_cabang||'-'}</td><td>${levelChip(p.level_pengguna)}</td>
+              <td>${pbar(avg)}<div class="text-xs text-mute mt-2">${avg}%</div></td>
+              <td><button class="btn btn-sm btn-ghost">→</button></td>
+            </tr>`;
+          }).join('')}
+          </tbody></table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Mentoring Terjadwal</h3></div>
+        ${upcoming.map(m=>{const p=getU(m.id_peserta);const e=getElemen(m.id_elemen);const u2=getUnit(e.id_unit);
+          return `<div style="padding:12px;border:1px solid var(--line);border-radius:8px;margin-bottom:10px">
+            <div class="row between mb-2"><span class="chip c-blue no-dot">${m.tanggal_rencana}</span>${statusChip(m.status_mentoring)}</div>
+            <div style="font-weight:600;font-size:13px">${m.topik_mentoring}</div>
+            <div class="text-xs text-mute mt-2">Peserta: ${p.nama_lengkap} · ${m.durasi_menit} menit</div>
+            <div class="text-xs text-mute">${u2.judul_unit}</div>
+            <div class="row mt-2"><button class="btn btn-sm btn-primary" onclick="openMentoringComplete('${m.id_mentoring}')">Catat Realisasi</button><button class="btn btn-sm">Reschedule</button></div>
+          </div>`;
+        }).join('')||'<div class="empty"><div class="em-ic">📅</div><div class="em-t">Tidak ada jadwal aktif</div></div>'}
+      </div>
+      <div class="card" style="grid-column:span 2">
+        <div class="card-h"><h3>Asesmen yang Perlu Perhatian</h3><button class="btn btn-sm btn-primary" onclick="openAsesmenForm()">+ Lakukan Asesmen</button></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>ID</th><th>Perawat</th><th>Kompetensi</th><th>Tanggal</th><th>Hasil</th><th>Tindak Lanjut</th></tr></thead>
+          <tbody>${hasilAsesmen.filter(h=>h.id_pengguna_penilai===u.id_pengguna).map(h=>{const r=aturanAsesmen.find(a=>a.id_aturan_asesmen===h.id_aturan_asesmen);const e=getElemen(r.id_elemen);const u2=getUnit(e.id_unit);const p=getU(h.id_pengguna_dinilai);
+            return `<tr class="clickable" onclick="openHasilAsmDetail('${h.id_hasil_asesmen}')"><td class="mono">${h.id_hasil_asesmen}</td><td>${p.nama_lengkap}</td><td>${u2.judul_unit}</td><td>${h.tanggal_asesmen}</td><td>${statusChip(h.status_hasil_asesmen)} <span class="text-xs text-mute">${h.skor_asesmen}</span></td><td>${h.tindak_lanjut||'-'}</td></tr>`;
+          }).join('')}</tbody>
+        </table></div>
+      </div>
+    </div>
+  `;
+}
+
+function dashTraining(){
+  const queue = kontenPembelajaran.filter(k=>['Draft','Ditinjau','Disetujui'].includes(k.status_tinjauan));
+  const published = kontenPembelajaran.filter(k=>k.status_tinjauan==='Diterbitkan').length;
+  const activeDisc = diskusiKasus.filter(d=>d.status_diskusi!=='Selesai').length;
+  const allMentoring = mentoringSesi.length;
+  const allUsers = pengguna.filter(p=>p.id_peran===1);
+  const totalProg = progresKompetensi.reduce((s,p)=>s+p.persentase_progres,0)/progresKompetensi.length;
+  return `
+    ${pageH('Dashboard Tim Training', 'Kelola konten pembelajaran, diskusi kasus, mentoring, dan pantau perkembangan kelompok perawat MHDC.')}
+    <div class="grid gc-4 mb-4">
+      ${stat('Konten Pending Review',queue.length,'menunggu peninjauan','📝','t-amber')}
+      ${stat('Konten Diterbitkan',published,'tersedia untuk perawat','📚','t-teal')}
+      ${stat('Diskusi Aktif',activeDisc,'kasus berjalan','💬','')}
+      ${stat('Sesi Mentoring',allMentoring,'tercatat di sistem','🤝','t-violet')}
+    </div>
+    <div class="grid gc-3">
+      <div class="card" style="grid-column:span 2">
+        <div class="card-h"><h3>Antrian Tinjauan Konten</h3><button class="btn btn-sm btn-primary" onclick="openKontenForm()">+ Konten Baru</button></div>
+        <div class="tbl-wrap"><table><thead><tr><th>ID</th><th>Judul</th><th>Jenis</th><th>Level</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody>${queue.map(k=>`<tr class="clickable" onclick="openKontenDetail('${k.id_konten}')">
+            <td class="mono">${k.id_konten}</td>
+            <td><b>${k.judul_konten}</b><div class="text-xs text-mute">v${k.versi_konten} · ${k.estimasi_durasi_menit}m</div></td>
+            <td><span class="chip c-blue no-dot">${k.jenis_konten}</span></td>
+            <td>${levelChip(k.level_tujuan)}</td>
+            <td>${statusChip(k.status_tinjauan)}</td>
+            <td>${k.status_tinjauan==='Disetujui'?`<button class="btn btn-sm btn-primary" onclick="event.stopPropagation();publishKonten('${k.id_konten}')">Terbitkan</button>`:k.status_tinjauan==='Ditinjau'?`<button class="btn btn-sm" onclick="event.stopPropagation();reviewKonten('${k.id_konten}')">Tinjau</button>`:`<button class="btn btn-sm" onclick="event.stopPropagation();reviewKonten('${k.id_konten}')">Buka</button>`}</td>
+          </tr>`).join('')}</tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Progres Kelompok Perawat</h3></div>
+        <div style="font-size:32px;font-weight:700;letter-spacing:-1px">${Math.round(totalProg)}%</div>
+        <div class="text-xs text-mute mb-3">Rata-rata progres ${allUsers.length} perawat</div>
+        ${pbar(Math.round(totalProg))}
+        <hr>
+        <div class="row between text-sm mb-2"><span>Tuntas</span><b>${progresKompetensi.filter(p=>p.status_penguasaan==='Tuntas').length}</b></div>
+        <div class="row between text-sm mb-2"><span>Sedang Berjalan</span><b>${progresKompetensi.filter(p=>p.status_penguasaan==='Sedang Berjalan').length}</b></div>
+        <div class="row between text-sm mb-2"><span>Perlu Perbaikan</span><b>${progresKompetensi.filter(p=>p.status_penguasaan==='Perlu Perbaikan').length}</b></div>
+        <div class="row between text-sm mb-2"><span>Terlambat</span><b>${progresKompetensi.filter(p=>p.status_penguasaan==='Terlambat').length}</b></div>
+        <button class="btn btn-block mt-3" onclick="go('monitoring')">Buka Monitoring →</button>
+      </div>
+      <div class="card" style="grid-column:span 2">
+        <div class="card-h"><h3>Diskusi Kasus Aktif</h3><button class="btn btn-sm" onclick="go('diskusi')">Lihat Semua →</button></div>
+        ${diskusiKasus.slice(0,3).map(d=>{const e=getElemen(d.id_elemen);const u2=getUnit(e.id_unit);
+          return `<div style="padding:10px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px">
+            <div class="row between mb-2"><span class="chip c-blue no-dot mono">${d.id_diskusi_kasus}</span>${statusChip(d.status_diskusi)}</div>
+            <div style="font-weight:600;font-size:13px">${d.judul_kasus}</div>
+            <div class="text-xs text-mute mt-2">${u2.judul_unit} · ${d.jumlah_peserta} peserta · ${d.tanggal_diskusi}</div>
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Aksi Cepat</h3></div>
+        <button class="btn btn-block mb-2" onclick="openKontenForm()">+ Tambah Konten Pembelajaran</button>
+        <button class="btn btn-block mb-2" onclick="openDiskusiForm()">+ Tambah Diskusi Kasus</button>
+        <button class="btn btn-block mb-2" onclick="openAturanForm()">+ Atur Bentuk Asesmen</button>
+        <button class="btn btn-block btn-primary mt-3" onclick="generateLaporan()">📄 Generate Laporan Bulanan</button>
+      </div>
+    </div>
+  `;
+}
+
+function dashOperasional(){
+  const activeUnits = unitKompetensi.filter(u=>u.status_unit==='Aktif').length;
+  const activeElems = elemenKompetensi.filter(e=>e.status_elemen==='Aktif').length;
+  const activeRoadmap = roadmapKompetensi.filter(r=>r.status_roadmap==='Aktif').length;
+  const byLevel = {2:0,3:0,4:0};
+  roadmapKompetensi.forEach(r=>{if(byLevel[r.level_wajib]!==undefined)byLevel[r.level_wajib]++});
+  const byMonth = {1:0,2:0,3:0,4:0,5:0,6:0};
+  roadmapKompetensi.forEach(r=>{if(byMonth[r.target_waktu_bulan]!==undefined)byMonth[r.target_waktu_bulan]++});
+  return `
+    ${pageH('Dashboard Standardisasi Kompetensi', 'Kelola competency framework dan roadmap untuk standardisasi kompetensi perawat gigi MHDC lintas cabang dan level.')}
+    <div class="grid gc-4 mb-4">
+      ${stat('Unit Kompetensi Aktif',activeUnits,'dalam ruang lingkup MHDC','📐','')}
+      ${stat('Elemen Kompetensi',activeElems,'tervalidasi & in-scope','🔗','t-violet')}
+      ${stat('Roadmap Aktif',activeRoadmap,'kombinasi elemen × level','🧭','t-teal')}
+      ${stat('Cabang Beroperasi',cabang.filter(c=>c.status==='Aktif').length,'di area Jabodetabek','🏢','t-amber')}
+    </div>
+    <div class="grid gc-2">
+      <div class="card">
+        <div class="card-h"><h3>Distribusi Roadmap berdasarkan Level Wajib</h3></div>
+        ${[2,3,4].map(l=>{const c=byLevel[l];const max=Math.max(...Object.values(byLevel));const pct=max?Math.round(c/max*100):0;
+          return `<div class="row between mb-2"><span>${levelChip(l)} <span class="text-xs text-mute">Level ${l}</span></span><b>${c} elemen</b></div>${pbar(pct,'teal')}<div style="height:6px"></div>`;
+        }).join('')}
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Distribusi Target Waktu Penguasaan</h3></div>
+        ${[1,2,3,4,5,6].map(m=>{const c=byMonth[m];const max=Math.max(...Object.values(byMonth));const pct=max?Math.round(c/max*100):0;
+          return `<div class="row between mb-2"><span>Bulan ${m}</span><b>${c} elemen</b></div>${pbar(pct)}<div style="height:6px"></div>`;
+        }).join('')}
+      </div>
+      <div class="card" style="grid-column:span 2">
+        <div class="card-h"><h3>Cakupan Standardisasi per Cabang</h3><button class="btn btn-sm" onclick="go('monitoring')">Detail →</button></div>
+        <div class="tbl-wrap"><table><thead><tr><th>Cabang</th><th>Jenis</th><th>Perawat</th><th>Avg. Progres</th><th>Status</th></tr></thead><tbody>
+        ${cabang.map(c=>{const ps=pengguna.filter(p=>p.id_cabang===c.id_cabang && p.id_peran===1);const allP=ps.flatMap(p=>getProgresUser(p.id_pengguna));const avg=allP.length?Math.round(allP.reduce((s,x)=>s+x.persentase_progres,0)/allP.length):0;
+          return `<tr><td><b>${c.nama_cabang}</b><div class="text-xs text-mute">${c.kota} · ${c.kode_cabang}</div></td><td><span class="chip c-violet no-dot">${c.jenis}</span></td><td>${ps.length}</td><td>${pbar(avg)}<div class="text-xs text-mute mt-2">${avg}%</div></td><td>${statusChip(c.status)}</td></tr>`;
+        }).join('')}
+        </tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Aksi Cepat</h3></div>
+        <button class="btn btn-block mb-2 btn-primary" onclick="go('framework')">📐 Kelola Competency Framework</button>
+        <button class="btn btn-block mb-2" onclick="go('roadmap')">🧭 Kelola Roadmap Kompetensi</button>
+        <button class="btn btn-block mb-2" onclick="go('master')">🗂️ Buka Data Master</button>
+        <button class="btn btn-block" onclick="go('laporan')">📄 Lihat Laporan</button>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Audit & Aktivitas Terbaru</h3><button class="btn btn-sm" onclick="go('log')">Semua →</button></div>
+        ${riwayatAktivitas.slice(0,4).map(r=>{const u=getU(r.id_pengguna);
+          return `<div style="padding:10px 0;border-bottom:1px solid var(--line);font-size:12px">
+            <div class="row between"><b>${r.jenis_aktivitas}</b><span class="text-xs text-mute">${r.waktu_aktivitas}</span></div>
+            <div class="text-mute mt-2">${u?.nama_lengkap||r.id_pengguna} · ${r.nama_modul}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+/* =================== ROADMAP — LEARNER VIEW =================== */
+function renderRoadmapLearner(){
+  const u = state.user;
+  const myProg = getProgresUser(u.id_pengguna);
+  const byMonth = {1:[],2:[],3:[],4:[],5:[],6:[]};
+  myProg.forEach(p=>{const r=getRoadmap(p.id_elemen,p.level_wajib);if(r&&byMonth[r.target_waktu_bulan])byMonth[r.target_waktu_bulan].push({progres:p,roadmap:r})});
+  return `
+    ${pageH('Roadmap Kompetensi Saya', 'Susunan kompetensi yang perlu dikuasai berdasarkan level Anda dan target waktu Bulan 1–6.')}
+    <div class="filter-bar">
+      <input class="input search" placeholder="Cari kompetensi…" oninput="filterRoadmap(this.value)">
+      <select class="select"><option>Semua Status</option>${STATUS_PROGRES.map(s=>`<option>${s}</option>`).join('')}</select>
+      <select class="select"><option>Semua Level</option><option>Level 2</option><option>Level 3</option><option>Level 4</option></select>
+      <button class="btn btn-sm">Reset</button>
+      <div class="topbar-spacer"></div>
+      <span class="text-xs text-mute">${myProg.length} kompetensi · Level ${u.level_pengguna}</span>
+    </div>
+    <div class="month-board" id="monthBoard">
+      ${[1,2,3,4,5,6].map(m=>`
+        <div class="month-col">
+          <h4>Bulan ${m} <span class="ct">${byMonth[m].length}</span></h4>
+          ${byMonth[m].map(({progres,roadmap})=>{const e=getElemen(progres.id_elemen);const u2=getUnit(e.id_unit);
+            return `<div class="comp-card" onclick="openProgresDetail('${progres.id_pengguna}',${progres.id_elemen},${progres.level_wajib})">
+              <div class="cc-code">${u2.kode_unit} · ${e.kode_elemen}</div>
+              <div class="cc-title">${u2.judul_unit}</div>
+              <div class="cc-elem">${e.nama_elemen}</div>
+              <div class="cc-meta">${statusChip(progres.status_penguasaan)} ${levelChip(progres.level_wajib)}</div>
+              <div class="mt-2">${pbar(progres.persentase_progres)}<div class="text-xs text-mute mt-2">${progres.persentase_progres}% · target ${progres.tanggal_target}</div></div>
+            </div>`;
+          }).join('')||'<div class="empty"><div class="em-ic">·</div><div class="text-xs text-mute">Tidak ada</div></div>'}
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function filterRoadmap(q){
+  const cards = $$('.comp-card');
+  const qq = q.toLowerCase();
+  cards.forEach(c=>{c.style.display = c.textContent.toLowerCase().includes(qq)?'':'none'});
+}
+
+/* =================== ROADMAP — MANAGEMENT VIEW =================== */
+function renderRoadmapManage(){
+  return `
+    ${pageH('Manajemen Roadmap Kompetensi', 'Atur level wajib, target waktu, periode evaluasi, dan urutan prioritas elemen kompetensi.')}
+    ${pageActions(`<button class="btn btn-primary" onclick="openRoadmapForm()">+ Tambah Aturan Roadmap</button>`)}
+    <div class="filter-bar">
+      <input class="input search" placeholder="Cari elemen / unit…" oninput="filterTable('roadmapTbl',this.value)">
+      <select class="select"><option>Semua Level</option><option>Level 2</option><option>Level 3</option><option>Level 4</option></select>
+      <select class="select"><option>Semua Bulan</option>${[1,2,3,4,5,6].map(m=>`<option>Bulan ${m}</option>`).join('')}</select>
+      <select class="select"><option>Semua Status</option><option>Aktif</option><option>Nonaktif</option></select>
+    </div>
+    <div class="tbl-wrap">
+      <table id="roadmapTbl"><thead><tr><th>#</th><th>Kompetensi (Elemen)</th><th>Level Wajib</th><th>Target Bulan</th><th>Periode</th><th>Prioritas</th><th>Status</th><th>Berlaku</th><th></th></tr></thead><tbody>
+        ${roadmapKompetensi.sort((a,b)=>a.urutan_prioritas-b.urutan_prioritas).map(r=>{const e=getElemen(r.id_elemen);const u2=getUnit(e.id_unit);
+          return `<tr class="clickable" onclick="openRoadmapDetail(${r.id_elemen},${r.level_wajib})"><td>${r.urutan_prioritas}</td><td><b>${u2.judul_unit}</b><div class="text-xs text-mute">${e.kode_elemen} · ${e.nama_elemen}</div></td><td>${levelChip(r.level_wajib)}</td><td><b>Bulan ${r.target_waktu_bulan}</b></td><td>${r.periode_evaluasi}</td><td>${r.urutan_prioritas}</td><td>${statusChip(r.status_roadmap)}</td><td>${r.tanggal_berlaku_mulai}</td><td><button class="btn btn-sm" onclick="event.stopPropagation();openRoadmapEdit(${r.id_elemen},${r.level_wajib})">Edit</button></td></tr>`;
+        }).join('')}
+      </tbody></table>
+    </div>
+    <div class="hl-box mt-3">💡 <b>Composite key:</b> setiap baris roadmap teridentifikasi oleh kombinasi <code>id_elemen + level_wajib</code>, sesuai struktur final Bab 3.</div>
+  `;
+}
+
+function filterTable(tbl,q){
+  const trs=$('#'+tbl).querySelectorAll('tbody tr');
+  const qq=q.toLowerCase();
+  trs.forEach(tr=>{tr.style.display = tr.textContent.toLowerCase().includes(qq)?'':'none'});
+}
+
+/* =================== COMPETENCY FRAMEWORK =================== */
+function renderFramework(){
+  return `
+    ${pageH('Competency Framework', 'Struktur kompetensi: Unit Kompetensi → Elemen Kompetensi. Hanya elemen yang divalidasi sebagai in-scope MHDC yang ditampilkan.')}
+    ${pageActions(`<button class="btn" onclick="openElemenForm()">+ Tambah Elemen</button><button class="btn btn-primary" onclick="openUnitForm()">+ Tambah Unit Kompetensi</button>`)}
+    <div class="filter-bar">
+      <input class="input search" placeholder="Cari kode atau judul unit…" oninput="filterTable('unitTbl',this.value)">
+      <select class="select"><option>Semua Status</option><option>Aktif</option><option>Nonaktif</option></select>
+      <button class="btn btn-sm">Reset</button>
+    </div>
+    <div class="tbl-wrap">
+      <table id="unitTbl"><thead><tr><th>Kode Unit</th><th>Judul Unit Kompetensi</th><th>Elemen</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
+        ${unitKompetensi.map(u=>{const elems=elemenKompetensi.filter(e=>e.id_unit===u.id_unit);
+          return `<tr class="clickable" onclick="openUnitDetail(${u.id_unit})"><td class="mono">${u.kode_unit}</td><td><b>${u.judul_unit}</b><div class="text-xs text-mute">${u.deskripsi_unit}</div></td><td>${elems.length}</td><td>${statusChip(u.status_unit)}</td><td><button class="btn btn-sm" onclick="event.stopPropagation();openUnitDetail(${u.id_unit})">Lihat Elemen</button></td></tr>`;
+        }).join('')}
+      </tbody></table>
+    </div>
+  `;
+}
+
+/* =================== KONTEN PEMBELAJARAN =================== */
+function renderKonten(){
+  const isTraining = state.role==='TRAINING';
+  return `
+    ${pageH(isTraining?'Manajemen Konten Pembelajaran':'Konten Pembelajaran', 'Modul terstruktur, microlearning, variasi kasus, decision points, tindakan korektif, dan checklist.')}
+    ${isTraining?pageActions(`<button class="btn btn-primary" onclick="openKontenForm()">+ Tambah Konten</button>`):''}
+    <div class="filter-bar">
+      <input class="input search" placeholder="Cari konten…" oninput="filterKonten(this.value)">
+      <select class="select" id="filterJenis" onchange="filterKonten($('#kontenSearch')?.value||'')"><option value="">Semua Jenis</option><option>Modul Online Terstruktur</option><option>Variasi Kasus</option><option>Tindakan Korektif/Penanganan Masalah</option><option>Decision Points</option><option>Checklist</option><option>Microlearning</option></select>
+      <select class="select"><option>Semua Level</option><option>Level 2</option><option>Level 3</option><option>Level 4</option></select>
+      <select class="select"><option>Semua Status</option><option>Draft</option><option>Ditinjau</option><option>Disetujui</option><option>Diterbitkan</option><option>Diarsipkan</option></select>
+    </div>
+    <div class="grid gc-3" id="kontenGrid">
+      ${kontenPembelajaran.map(k=>kontenCard(k)).join('')}
+    </div>
+  `;
+}
+function kontenCard(k){
+  const e=getElemen(k.id_elemen);const u2=getUnit(e.id_unit);const author=getU(k.id_pengguna);
+  return `<div class="card tight" onclick="openKontenDetail('${k.id_konten}')" style="cursor:pointer">
+    <div class="row between mb-2"><span class="chip c-blue no-dot">${k.jenis_konten}</span>${statusChip(k.status_tinjauan)}</div>
+    <div style="font-weight:700;font-size:13px;line-height:1.35">${k.judul_konten}</div>
+    <div class="text-xs text-mute mt-2">${k.deskripsi}</div>
+    <hr>
+    <div class="text-xs"><b>Kompetensi:</b> ${u2.judul_unit}</div>
+    <div class="text-xs text-mute mt-2">${e.kode_elemen} · ${e.nama_elemen}</div>
+    <div class="row between mt-3"><div class="text-xs text-mute mono">${k.id_konten} · ${k.versi_konten}</div><div class="text-xs"><span class="chip c-violet no-dot">L${k.level_tujuan}</span> ⏱ ${k.estimasi_durasi_menit}m</div></div>
+  </div>`;
+}
+function filterKonten(q){
+  const grid=$('#kontenGrid');if(!grid)return;
+  const jenis=$('#filterJenis')?.value||'';
+  const list=kontenPembelajaran.filter(k=>{const ok=!q||(k.judul_konten+k.deskripsi+k.id_konten).toLowerCase().includes(q.toLowerCase());const ok2=!jenis||k.jenis_konten===jenis;return ok&&ok2});
+  grid.innerHTML=list.length?list.map(kontenCard).join(''):'<div class="empty" style="grid-column:1/-1"><div class="em-ic">📭</div><div class="em-t">Tidak ada konten yang cocok</div></div>';
+}
+
+/* =================== PENGETAHUAN PRAKTIK =================== */
+function renderPraktik(){
+  const list = kontenPembelajaran.filter(k=>['Variasi Kasus','Tindakan Korektif/Penanganan Masalah','Decision Points'].includes(k.jenis_konten));
+  return `
+    ${pageH('Repository Pengetahuan Praktik', 'Codifikasi tacit knowledge dari mentor dan perawat senior — variasi kasus, tindakan korektif, dan decision points (SECI · Externalization).')}
+    ${pageActions(`<button class="btn btn-primary" onclick="openPraktikForm()">+ Dokumentasikan Pengetahuan Praktik</button>`)}
+    <div class="seci-banner">
+      <div class="seci"><div class="sk">Variasi Kasus</div><div class="st">${list.filter(x=>x.jenis_konten==='Variasi Kasus').length} item</div><div class="sd">Kasus tidak biasa & adaptasi prosedur dari pengalaman nyata.</div></div>
+      <div class="seci"><div class="sk">Tindakan Korektif</div><div class="st">${list.filter(x=>x.jenis_konten==='Tindakan Korektif/Penanganan Masalah').length} item</div><div class="sd">Penanganan masalah dan kesalahan umum yang perlu dihindari.</div></div>
+      <div class="seci"><div class="sk">Decision Points</div><div class="st">${list.filter(x=>x.jenis_konten==='Decision Points').length} item</div><div class="sd">Titik keputusan klinis penting selama menjalankan kompetensi.</div></div>
+      <div class="seci"><div class="sk">Status Tinjauan</div><div class="st">${list.filter(x=>x.status_tinjauan==='Diterbitkan').length} diterbitkan</div><div class="sd">${list.filter(x=>x.status_tinjauan!=='Diterbitkan').length} masih dalam proses tinjauan.</div></div>
+    </div>
+    <div class="grid gc-3">${list.map(kontenCard).join('')}</div>
+  `;
+}
+
+/* =================== DISKUSI KASUS =================== */
+function renderDiskusi(){
+  return `
+    ${pageH('Diskusi Kasus', 'Pembelajaran berbasis kasus: uraian kasus, pertanyaan pemantik, dan ringkasan diskusi yang mendukung knowledge transfer.')}
+    ${(state.role==='MENTOR'||state.role==='TRAINING')?pageActions(`<button class="btn btn-primary" onclick="openDiskusiForm()">+ Tambah Diskusi Kasus</button>`):''}
+    <div class="filter-bar">
+      <input class="input search" placeholder="Cari kasus…" oninput="filterTable('diskTbl',this.value)">
+      <select class="select"><option>Semua Status</option><option>Terjadwal</option><option>Berlangsung</option><option>Selesai</option></select>
+      <select class="select"><option>Semua Level</option><option>Level 2</option><option>Level 3</option><option>Level 4</option></select>
+    </div>
+    <div class="tbl-wrap"><table id="diskTbl"><thead><tr><th>ID</th><th>Judul Kasus</th><th>Kompetensi</th><th>Tanggal</th><th>Peserta</th><th>Status</th><th></th></tr></thead><tbody>
+      ${diskusiKasus.map(d=>{const e=getElemen(d.id_elemen);const u2=getUnit(e.id_unit);
+        return `<tr class="clickable" onclick="openDiskusiDetail('${d.id_diskusi_kasus}')"><td class="mono">${d.id_diskusi_kasus}</td><td><b>${d.judul_kasus}</b><div class="text-xs text-mute">${d.uraian_kasus.slice(0,80)}…</div></td><td>${u2.judul_unit}</td><td>${d.tanggal_diskusi}</td><td>${d.jumlah_peserta}</td><td>${statusChip(d.status_diskusi)}</td><td>${d.status_diskusi==='Terjadwal'?`<button class="btn btn-sm btn-primary" onclick="event.stopPropagation();joinDiskusi('${d.id_diskusi_kasus}')">Ikut Diskusi</button>`:`<button class="btn btn-sm">Detail</button>`}</td></tr>`;
+      }).join('')}
+    </tbody></table></div>
+  `;
+}
+
+/* =================== MENTORING =================== */
+function renderMentoring(){
+  const u = state.user;
+  let list = mentoringSesi;
+  if(state.role==='PERAWAT') list = list.filter(m=>m.id_peserta===u.id_pengguna);
+  if(state.role==='MENTOR') list = list.filter(m=>m.id_mentor===u.id_pengguna);
+  return `
+    ${pageH('Sesi Mentoring', 'Pencatatan kegiatan mentoring: kompetensi yang dibahas, ringkasan, dan tindak lanjut.')}
+    ${state.role==='MENTOR'?pageActions(`<button class="btn btn-primary" onclick="openMentoringForm()">+ Catat Mentoring Baru</button>`):''}
+    <div class="tabs"><button class="tab active">Semua</button><button class="tab">Terjadwal</button><button class="tab">Terlaksana</button><button class="tab">Ditunda</button></div>
+    <div class="filter-bar">
+      <input class="input search" placeholder="Cari topik / peserta…" oninput="filterTable('mentTbl',this.value)">
+      <select class="select"><option>Semua Bulan</option><option>April 2026</option><option>Mei 2026</option></select>
+    </div>
+    <div class="tbl-wrap"><table id="mentTbl"><thead><tr><th>ID</th><th>Tanggal</th><th>Topik / Kompetensi</th><th>Mentor</th><th>Peserta</th><th>Durasi</th><th>Status</th><th></th></tr></thead><tbody>
+      ${list.map(m=>{const mt=getU(m.id_mentor);const p=getU(m.id_peserta);const e=getElemen(m.id_elemen);const u2=getUnit(e.id_unit);
+        return `<tr class="clickable" onclick="openMentoringDetail('${m.id_mentoring}')"><td class="mono">${m.id_mentoring}</td><td><b>${m.tanggal_realisasi||m.tanggal_rencana}</b><div class="text-xs text-mute">${m.tanggal_realisasi?'realisasi':'rencana'}</div></td><td><b>${m.topik_mentoring}</b><div class="text-xs text-mute">${u2.judul_unit}</div></td><td>${mt.nama_lengkap}</td><td>${p.nama_lengkap}</td><td>${m.durasi_menit}m</td><td>${statusChip(m.status_mentoring)}</td><td><button class="btn btn-sm">Detail</button></td></tr>`;
+      }).join('')}
+    </tbody></table></div>
+  `;
+}
+
+/* =================== ASESMEN =================== */
+function renderAsesmen(){
+  return `
+    ${pageH('Asesmen Kompetensi', 'Atur metode asesmen, lakukan asesmen perawat binaan, dan lihat hasil & umpan balik.')}
+    <div class="tabs">
+      <button class="tab active" onclick="switchAsmTab(event,'rules')">Aturan Asesmen</button>
+      <button class="tab" onclick="switchAsmTab(event,'execute')">${state.role==='PERAWAT'?'Asesmen Saya':'Pelaksanaan Asesmen'}</button>
+      <button class="tab" onclick="switchAsmTab(event,'results')">Hasil & Umpan Balik</button>
+    </div>
+    <div id="asmTabBody">${asmRulesTab()}</div>
+  `;
+}
+function switchAsmTab(e,key){
+  $$('.tab').forEach(t=>t.classList.remove('active'));e.target.classList.add('active');
+  const body=$('#asmTabBody');
+  if(key==='rules')body.innerHTML=asmRulesTab();
+  else if(key==='execute')body.innerHTML=asmExecuteTab();
+  else body.innerHTML=asmResultsTab();
+}
+function asmRulesTab(){
+  return `
+    ${state.role==='TRAINING'?`<div class="row mb-3"><button class="btn btn-primary" onclick="openAturanForm()">+ Tambah Aturan Asesmen</button></div>`:''}
+    <div class="tbl-wrap"><table><thead><tr><th>ID Aturan</th><th>Kompetensi (Elemen)</th><th>Metode</th><th>Instrumen</th><th>Ambang</th><th>Wajib Bukti</th><th>Periode</th></tr></thead><tbody>
+    ${aturanAsesmen.map(a=>{const e=getElemen(a.id_elemen);const u2=getUnit(e.id_unit);
+      return `<tr><td class="mono">${a.id_aturan_asesmen}</td><td><b>${u2.judul_unit}</b><div class="text-xs text-mute">${e.kode_elemen} · ${e.nama_elemen}</div></td><td><span class="chip c-blue no-dot">${a.metode_asesmen}</span></td><td>${a.instrumen_asesmen}</td><td><b>${a.ambang_kelulusan}</b></td><td>${a.wajib_bukti?'<span class="chip c-teal">Wajib</span>':'<span class="chip c-gray">Opsional</span>'}</td><td>${a.periode_evaluasi}</td></tr>`;
+    }).join('')}
+    </tbody></table></div>
+  `;
+}
+function asmExecuteTab(){
+  if(state.role==='PERAWAT'){
+    const u=state.user;
+    const my=hasilAsesmen.filter(h=>h.id_pengguna_dinilai===u.id_pengguna);
+    return `<div class="hl-box mb-3">📝 Asesmen biasanya dijadwalkan oleh mentor Anda. Anda dapat juga mengikuti kuis pemahaman secara mandiri.</div>
+      <div class="grid gc-3">${aturanAsesmen.filter(a=>a.metode_asesmen==='Kuis Pemahaman Kompetensi').map(a=>{const e=getElemen(a.id_elemen);const u2=getUnit(e.id_unit);
+        return `<div class="card tight"><div class="row between mb-2"><span class="chip c-blue no-dot">${a.metode_asesmen}</span><span class="text-xs text-mute mono">${a.id_aturan_asesmen}</span></div><div style="font-weight:600;font-size:13px">${u2.judul_unit}</div><div class="text-xs text-mute mt-2">${e.nama_elemen}</div><div class="text-xs mt-2">Ambang: <b>${a.ambang_kelulusan}</b> · ${a.instrumen_asesmen}</div><button class="btn btn-primary btn-block mt-3" onclick="startKuis('${a.id_aturan_asesmen}')">Mulai Kuis</button></div>`;
+      }).join('')}</div>`;
+  }
+  return `<div class="row mb-3"><button class="btn btn-primary" onclick="openAsesmenForm()">+ Lakukan Asesmen Baru</button></div>
+    <div class="tbl-wrap"><table><thead><tr><th>Tanggal</th><th>Perawat</th><th>Kompetensi</th><th>Metode</th><th>Status</th><th></th></tr></thead><tbody>
+    ${hasilAsesmen.map(h=>{const r=aturanAsesmen.find(a=>a.id_aturan_asesmen===h.id_aturan_asesmen);const e=getElemen(r.id_elemen);const u2=getUnit(e.id_unit);const p=getU(h.id_pengguna_dinilai);
+      return `<tr class="clickable" onclick="openHasilAsmDetail('${h.id_hasil_asesmen}')"><td>${h.tanggal_asesmen}</td><td>${p.nama_lengkap}</td><td>${u2.judul_unit}</td><td>${r.metode_asesmen}</td><td>${statusChip(h.status_hasil_asesmen)} <span class="text-xs">${h.skor_asesmen}</span></td><td><button class="btn btn-sm">Detail</button></td></tr>`;
+    }).join('')}
+    </tbody></table></div>`;
+}
+function asmResultsTab(){
+  const u = state.user;
+  let list = hasilAsesmen;
+  if(state.role==='PERAWAT') list = list.filter(h=>h.id_pengguna_dinilai===u.id_pengguna);
+  return `<div class="tbl-wrap"><table><thead><tr><th>ID Hasil</th><th>Kompetensi</th><th>Upaya</th><th>Skor</th><th>Status</th><th>Komentar Mentor</th><th>Tanggal</th></tr></thead><tbody>
+    ${list.map(h=>{const r=aturanAsesmen.find(a=>a.id_aturan_asesmen===h.id_aturan_asesmen);const e=getElemen(r.id_elemen);const u2=getUnit(e.id_unit);
+      return `<tr class="clickable" onclick="openHasilAsmDetail('${h.id_hasil_asesmen}')"><td class="mono">${h.id_hasil_asesmen}</td><td><b>${u2.judul_unit}</b><div class="text-xs text-mute">${e.nama_elemen}</div></td><td>Upaya ${h.upaya_ke}</td><td><b>${h.skor_asesmen}</b></td><td>${statusChip(h.status_hasil_asesmen)}</td><td class="text-xs">${(h.komentar_mentor||'').slice(0,80)}${(h.komentar_mentor||'').length>80?'…':''}</td><td>${h.tanggal_asesmen}</td></tr>`;
+    }).join('')}
+  </tbody></table></div>`;
+}
+
+/* =================== EVIDENCE & PORTOFOLIO =================== */
+function renderEvidence(){
+  const u = state.user;
+  const isPerawat = state.role==='PERAWAT';
+  const list = isPerawat ? buktiPembelajaran.filter(b=>b.id_pengguna_pengunggah===u.id_pengguna) : buktiPembelajaran;
+  return `
+    ${pageH(isPerawat?'Evidence & Portofolio Saya':'Evidence Pembelajaran', 'Kumpulan bukti pembelajaran terhubung dengan kompetensi, asesmen, mentoring, atau diskusi kasus.')}
+    ${isPerawat?pageActions(`<button class="btn btn-primary" onclick="openUploadEvidence()">+ Unggah Bukti Pembelajaran</button>`):''}
+    <div class="grid gc-4 mb-4">
+      ${stat('Total Bukti',list.length,'tersimpan','📁','')}
+      ${stat('Foto',list.filter(b=>b.jenis_bukti==='Foto').length,'evidence visual','📸','t-violet')}
+      ${stat('Dokumen',list.filter(b=>b.jenis_bukti==='Dokumen').length,'PDF / form','📄','t-teal')}
+      ${stat('Video',list.filter(b=>b.jenis_bukti==='Video').length,'rekaman praktik','🎥','t-amber')}
+    </div>
+    <div class="grid gc-2">
+      <div class="card">
+        <div class="card-h"><h3>Daftar Bukti Pembelajaran</h3></div>
+        <div class="tbl-wrap"><table><thead><tr><th>ID</th><th>Nama Bukti</th><th>Jenis</th><th>Kompetensi</th><th>Sumber</th><th>Tanggal</th></tr></thead><tbody>
+        ${list.map(b=>{const e=getElemen(b.id_elemen);const u2=getUnit(e.id_unit);const sumber=sumberBukti.find(s=>s.id_bukti_pembelajaran===b.id_bukti_pembelajaran);
+          return `<tr class="clickable" onclick="openEvidenceDetail('${b.id_bukti_pembelajaran}')"><td class="mono">${b.id_bukti_pembelajaran}</td><td><b>${b.nama_bukti}</b></td><td><span class="chip c-blue no-dot">${b.jenis_bukti}</span></td><td>${u2.judul_unit}</td><td>${sumber?`<span class="chip c-violet no-dot">${sumber.jenis_sumber}</span> <span class="text-xs text-mute mono">${sumber.id_sumber}</span>`:'-'}</td><td>${b.tanggal_unggah}</td></tr>`;
+        }).join('')}
+        </tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Portofolio · Timeline</h3></div>
+        <div class="timeline">
+          ${list.slice().sort((a,b)=>(b.tanggal_unggah||'').localeCompare(a.tanggal_unggah||'')).map(b=>{const e=getElemen(b.id_elemen);const u2=getUnit(e.id_unit);
+            return `<div class="tl-item done"><div class="tl-meta">${b.tanggal_unggah}</div><div class="tl-t">${b.nama_bukti}</div><div class="tl-d">${u2.judul_unit} · ${b.jenis_bukti}</div></div>`;
+          }).join('')}
+          ${hasilAsesmen.filter(h=>!isPerawat||h.id_pengguna_dinilai===u.id_pengguna).map(h=>{const r=aturanAsesmen.find(a=>a.id_aturan_asesmen===h.id_aturan_asesmen);const e=getElemen(r.id_elemen);const u2=getUnit(e.id_unit);
+            return `<div class="tl-item ${h.status_hasil_asesmen==='Memenuhi'?'done':'warn'}"><div class="tl-meta">${h.tanggal_asesmen}</div><div class="tl-t">Asesmen · ${u2.judul_unit}</div><div class="tl-d">${h.status_hasil_asesmen} · ${h.skor_asesmen}</div></div>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* =================== MONITORING =================== */
+function renderMonitoring(){
+  const allUsers = pengguna.filter(p=>p.id_peran===1);
+  return `
+    ${pageH('Monitoring Progres Kompetensi', 'Pantau perkembangan individu dan kelompok lintas cabang, level, dan area kompetensi.')}
+    <div class="filter-bar">
+      <select class="select"><option>Semua Cabang</option>${cabang.map(c=>`<option>${c.nama_cabang}</option>`).join('')}</select>
+      <select class="select"><option>Semua Level</option><option>Level 2</option><option>Level 3</option><option>Level 4</option></select>
+      <select class="select"><option>Semua Status</option>${STATUS_PROGRES.map(s=>`<option>${s}</option>`).join('')}</select>
+      <input class="input search" placeholder="Cari nama perawat…" oninput="filterTable('monTbl',this.value)">
+      <button class="btn btn-sm">Reset</button>
+    </div>
+    <div class="grid gc-4 mb-4">
+      ${stat('Tuntas',progresKompetensi.filter(p=>p.status_penguasaan==='Tuntas').length,'kompetensi tercapai','✓','t-teal')}
+      ${stat('Sedang Berjalan',progresKompetensi.filter(p=>p.status_penguasaan==='Sedang Berjalan').length,'aktif dipelajari','▶','')}
+      ${stat('Perlu Perbaikan',progresKompetensi.filter(p=>p.status_penguasaan==='Perlu Perbaikan').length,'butuh tindak lanjut','⚠','t-amber')}
+      ${stat('Terlambat',progresKompetensi.filter(p=>p.status_penguasaan==='Terlambat').length,'lewat target waktu','⏰','t-red')}
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>Progres Per Perawat</h3><button class="btn btn-sm" onclick="generateLaporan()">📄 Generate Laporan</button></div>
+      <div class="tbl-wrap"><table id="monTbl"><thead><tr><th>Perawat</th><th>Cabang</th><th>Level</th><th>Tuntas</th><th>Sedang</th><th>Perlu Perbaikan</th><th>Avg Progres</th><th>Bukti</th></tr></thead><tbody>
+      ${allUsers.map(p=>{const cb=getCabang(p.id_cabang);const prog=getProgresUser(p.id_pengguna);const tuntas=prog.filter(x=>x.status_penguasaan==='Tuntas').length;const sedang=prog.filter(x=>x.status_penguasaan==='Sedang Berjalan').length;const perbaikan=prog.filter(x=>['Perlu Perbaikan','Terlambat'].includes(x.status_penguasaan)).length;const avg=prog.length?Math.round(prog.reduce((s,x)=>s+x.persentase_progres,0)/prog.length):0;const bukti=buktiPembelajaran.filter(b=>b.id_pengguna_pengunggah===p.id_pengguna).length;
+        return `<tr class="clickable" onclick="openMenteeDetail('${p.id_pengguna}')"><td><div class="row"><div class="avatar">${p.nama_lengkap.split(' ').slice(0,2).map(x=>x[0]).join('')}</div><div><b>${p.nama_lengkap}</b><div class="text-xs text-mute mono">${p.id_pengguna}</div></div></div></td><td>${cb?.nama_cabang||'-'}</td><td>${levelChip(p.level_pengguna)}</td><td><b>${tuntas}</b></td><td>${sedang}</td><td>${perbaikan>0?`<span class="chip c-amber">${perbaikan}</span>`:'0'}</td><td>${pbar(avg)}<div class="text-xs text-mute mt-2">${avg}%</div></td><td>${bukti}</td></tr>`;
+      }).join('')}
+      </tbody></table></div>
+    </div>
+  `;
+}
+
+/* =================== LAPORAN =================== */
+function renderLaporan(){
+  return `
+    ${pageH('Laporan Perkembangan', 'Susun dan unduh laporan perkembangan pembelajaran berdasarkan periode, cabang, level, atau kompetensi.')}
+    <div class="grid gc-3">
+      <div class="card">
+        <div class="card-h"><h3>Konfigurasi Laporan</h3></div>
+        <div class="field"><label>Jenis Laporan</label><select class="select"><option>Laporan Bulanan Per Cabang</option><option>Laporan Per Level Penanggung Jawab</option><option>Laporan Per Unit Kompetensi</option><option>Laporan Individual Perawat</option><option>Laporan Standardisasi Cabang</option></select></div>
+        <div class="field"><label>Periode</label><select class="select"><option>Mei 2026</option><option>April 2026</option><option>Q1 2026</option><option>YTD 2026</option></select></div>
+        <div class="field"><label>Cabang</label><select class="select"><option>Semua Cabang</option>${cabang.map(c=>`<option>${c.nama_cabang}</option>`).join('')}</select></div>
+        <div class="field"><label>Level</label><select class="select"><option>Semua Level</option><option>Level 2</option><option>Level 3</option><option>Level 4</option></select></div>
+        <button class="btn btn-primary btn-block" onclick="generateLaporan()">📄 Generate Laporan</button>
+      </div>
+      <div class="card" style="grid-column:span 2">
+        <div class="card-h"><h3>Pratinjau Laporan</h3><span class="chip c-blue no-dot">LAP-2026-004</span></div>
+        <h4 style="margin:8px 0 4px">Laporan Perkembangan Pembelajaran — Mei 2026</h4>
+        <div class="text-xs text-mute mb-3">MHDC Group · Semua Cabang · Disusun ${new Date().toISOString().slice(0,10)}</div>
+        <div class="grid gc-3 mb-3">
+          ${stat('Perawat Aktif',pengguna.filter(p=>p.id_peran===1).length,'lintas cabang','👥','')}
+          ${stat('Avg Progres',Math.round(progresKompetensi.reduce((s,p)=>s+p.persentase_progres,0)/progresKompetensi.length)+'%','dari target ≥80%','📈','t-teal')}
+          ${stat('Kompetensi Bermasalah',progresKompetensi.filter(p=>['Perlu Perbaikan','Terlambat'].includes(p.status_penguasaan)).length,'butuh follow-up','⚠','t-amber')}
+        </div>
+        <div class="hl-box mb-3"><b>Ringkasan Eksekutif:</b> Standardisasi kompetensi Level 2 berjalan sesuai target. Area perbaikan utama: kompetensi pembersihan karang gigi sektor posterior dan penilaian risiko karies pada Level 2. Diperlukan 4 sesi mentoring tambahan dan 1 reasesmen.</div>
+        <button class="btn btn-primary" onclick="downloadLaporan()">⬇ Unduh PDF</button>
+        <button class="btn" onclick="toast('Laporan dikirim ke email Tim Training','success')">✉ Kirim ke Email</button>
+      </div>
+      <div class="card" style="grid-column:span 3">
+        <div class="card-h"><h3>Riwayat Laporan</h3></div>
+        <div class="tbl-wrap"><table><thead><tr><th>ID Laporan</th><th>Judul</th><th>Periode</th><th>Disusun Oleh</th><th>Tanggal</th><th></th></tr></thead><tbody>
+          <tr><td class="mono">LAP-2026-003</td><td>Laporan Perkembangan April 2026</td><td>April 2026</td><td>Tim Training MHDC</td><td>2026-05-01</td><td><button class="btn btn-sm">⬇ Unduh</button></td></tr>
+          <tr><td class="mono">LAP-2026-002</td><td>Laporan Standardisasi Cabang Q1</td><td>Q1 2026</td><td>Divisi Operasional</td><td>2026-04-05</td><td><button class="btn btn-sm">⬇ Unduh</button></td></tr>
+          <tr><td class="mono">LAP-2026-001</td><td>Laporan Perkembangan Maret 2026</td><td>Maret 2026</td><td>Tim Training MHDC</td><td>2026-04-01</td><td><button class="btn btn-sm">⬇ Unduh</button></td></tr>
+        </tbody></table></div>
+      </div>
+    </div>
+  `;
+}
+
+/* =================== DATA MASTER =================== */
+function renderMaster(){
+  return `
+    ${pageH('Data Master', 'Master data sistem: peran, pengguna, cabang, layanan, dan profil kepegawaian.')}
+    <div class="tabs">
+      <button class="tab active" onclick="switchMaster(event,'peran')">Peran</button>
+      <button class="tab" onclick="switchMaster(event,'pengguna')">Pengguna</button>
+      <button class="tab" onclick="switchMaster(event,'cabang')">Cabang</button>
+      <button class="tab" onclick="switchMaster(event,'layanan')">Layanan</button>
+      <button class="tab" onclick="switchMaster(event,'cabangLayanan')">Cabang × Layanan</button>
+      <button class="tab" onclick="switchMaster(event,'kepegawaian')">Profil Kepegawaian</button>
+      <button class="tab" onclick="switchMaster(event,'mentor')">Mentor</button>
+    </div>
+    <div id="masterBody">${masterPeran()}</div>
+  `;
+}
+function switchMaster(e,k){$$('.tab').forEach(t=>t.classList.remove('active'));e.target.classList.add('active');const b=$('#masterBody');
+  if(k==='peran')b.innerHTML=masterPeran();
+  else if(k==='pengguna')b.innerHTML=masterPengguna();
+  else if(k==='cabang')b.innerHTML=masterCabang();
+  else if(k==='layanan')b.innerHTML=masterLayanan();
+  else if(k==='cabangLayanan')b.innerHTML=masterCL();
+  else if(k==='kepegawaian')b.innerHTML=masterKepegawaian();
+  else b.innerHTML=masterMentor();
+}
+function masterPeran(){return `<div class="tbl-wrap"><table><thead><tr><th>ID</th><th>Nama Peran</th><th>Deskripsi</th></tr></thead><tbody>${peran.map(p=>`<tr><td>${p.id_peran}</td><td><b>${p.nama_peran}</b></td><td>${p.deskripsi_peran}</td></tr>`).join('')}</tbody></table></div>`}
+function masterPengguna(){return `<div class="tbl-wrap"><table><thead><tr><th>ID</th><th>Nama</th><th>Username</th><th>Peran</th><th>Cabang</th><th>Level</th><th>Status</th></tr></thead><tbody>${pengguna.map(p=>{const r=peran.find(x=>x.id_peran===p.id_peran);const c=getCabang(p.id_cabang);return `<tr><td class="mono">${p.id_pengguna}</td><td><b>${p.nama_lengkap}</b><div class="text-xs text-mute">${p.email}</div></td><td>${p.username}</td><td>${r?.nama_peran}</td><td>${c?.nama_cabang}</td><td>${levelChip(p.level_pengguna)}</td><td>${statusChip(p.status_akun)}</td></tr>`}).join('')}</tbody></table></div>`}
+function masterCabang(){return `<div class="tbl-wrap"><table><thead><tr><th>Kode</th><th>Nama Cabang</th><th>Kota</th><th>Jenis</th><th>Status</th></tr></thead><tbody>${cabang.map(c=>`<tr><td class="mono">${c.kode_cabang}</td><td><b>${c.nama_cabang}</b></td><td>${c.kota}</td><td><span class="chip c-violet no-dot">${c.jenis}</span></td><td>${statusChip(c.status)}</td></tr>`).join('')}</tbody></table></div>`}
+function masterLayanan(){return `<div class="tbl-wrap"><table><thead><tr><th>Kode</th><th>Nama Layanan</th><th>Kategori</th><th>Status</th></tr></thead><tbody>${layanan.map(l=>`<tr><td class="mono">${l.kode}</td><td><b>${l.nama}</b></td><td>${l.kategori}</td><td>${statusChip(l.status)}</td></tr>`).join('')}</tbody></table></div>`}
+function masterCL(){return `<div class="hl-box mb-3">💡 <b>Composite key:</b> id_cabang + id_layanan</div><div class="tbl-wrap"><table><thead><tr><th>Cabang</th><th>Layanan</th><th>Status Ketersediaan</th></tr></thead><tbody>${cabangLayanan.map(cl=>{const c=getCabang(cl.id_cabang);const l=layanan.find(x=>x.id_layanan===cl.id_layanan);return `<tr><td>${c?.nama_cabang}</td><td>${l?.nama}</td><td>${statusChip(cl.status)}</td></tr>`}).join('')}</tbody></table></div>`}
+function masterKepegawaian(){return `<div class="tbl-wrap"><table><thead><tr><th>Pengguna</th><th>Jenis HK</th><th>Status</th><th>Bergabung MHDC</th><th>Mulai Cabang</th></tr></thead><tbody>${profilKepegawaian.map(k=>{const u=getU(k.id_pengguna);return `<tr><td><b>${u?.nama_lengkap}</b><div class="text-xs text-mute mono">${k.id_pengguna}</div></td><td>${k.jenis_hubungan_kerja}</td><td>${statusChip(k.status_kepegawaian)}</td><td>${k.tanggal_bergabung_mhdc}</td><td>${k.tanggal_mulai_cabang_saat_ini}</td></tr>`}).join('')}</tbody></table></div>`}
+function masterMentor(){return `<div class="tbl-wrap"><table><thead><tr><th>Pengguna</th><th>Mulai Mentor</th><th>Status Mentor</th></tr></thead><tbody>${mentor.map(m=>{const u=getU(m.id_pengguna);return `<tr><td><b>${u?.nama_lengkap}</b><div class="text-xs text-mute mono">${m.id_pengguna}</div></td><td>${m.tanggal_mulai_mentor}</td><td>${statusChip(m.status_mentor)}</td></tr>`}).join('')}</tbody></table></div>`}
+
+/* =================== RIWAYAT AKTIVITAS =================== */
+function renderLog(){
+  return `
+    ${pageH('Riwayat Aktivitas Sistem', 'Audit trail: login, perubahan data, publikasi konten, asesmen, dan upload bukti.')}
+    <div class="filter-bar">
+      <input class="input search" placeholder="Cari aktivitas…" oninput="filterTable('logTbl',this.value)">
+      <select class="select"><option>Semua Modul</option><option>Autentikasi</option><option>Asesmen</option><option>Konten Pembelajaran</option><option>Roadmap Kompetensi</option><option>Evidence</option></select>
+      <select class="select"><option>Semua Status</option><option>Sukses</option><option>Gagal</option></select>
+      <select class="select"><option>Semua Pengguna</option>${pengguna.slice(0,6).map(p=>`<option>${p.nama_lengkap}</option>`).join('')}</select>
+    </div>
+    <div class="tbl-wrap"><table id="logTbl"><thead><tr><th>ID</th><th>Pengguna</th><th>Jenis Aktivitas</th><th>Modul</th><th>Deskripsi</th><th>Sebelum → Sesudah</th><th>Status</th><th>Waktu</th></tr></thead><tbody>
+    ${riwayatAktivitas.map(r=>{const u=getU(r.id_pengguna);
+      return `<tr class="clickable" onclick="openLogDetail(${r.id_aktivitas})"><td>${r.id_aktivitas}</td><td><b>${u?.nama_lengkap||r.id_pengguna}</b></td><td><span class="chip c-blue no-dot">${r.jenis_aktivitas}</span></td><td>${r.nama_modul}</td><td class="text-xs">${r.deskripsi_aktivitas}</td><td class="text-xs text-mute">${r.ringkasan_nilai_sebelum?`${r.ringkasan_nilai_sebelum} → ${r.ringkasan_nilai_sesudah}`:'-'}</td><td>${statusChip(r.status_aktivitas)}</td><td class="text-xs">${r.waktu_aktivitas}</td></tr>`;
+    }).join('')}
+    </tbody></table></div>
+  `;
+}
+
+/* =================== DRAWER / MODAL HELPERS =================== */
+function openDrawer({title,sub,body,foot}){
+  $('#drawerTitle').textContent=title;
+  $('#drawerSub').textContent=sub||'';
+  $('#drawerBody').innerHTML=body||'';
+  $('#drawerFoot').innerHTML=foot||'<button class="btn" onclick="closeDrawer()">Tutup</button>';
+  $('#drawerBack').classList.add('show');
+  $('#drawer').classList.add('show');
+}
+function closeDrawer(){$('#drawerBack').classList.remove('show');$('#drawer').classList.remove('show')}
+function openModal({title,body,foot,large}){
+  $('#modalTitle').textContent=title;
+  $('#modalBody').innerHTML=body||'';
+  $('#modalFoot').innerHTML=foot||'<button class="btn" onclick="closeModal()">Batal</button>';
+  if(large)$('#modal').classList.add('lg');else $('#modal').classList.remove('lg');
+  $('#modalBack').classList.add('show');
+}
+function closeModal(){$('#modalBack').classList.remove('show')}
+
+/* =================== DETAIL OPENERS =================== */
+function openProgresDetail(uid,id_elemen,level_wajib){
+  const p=progresKompetensi.find(x=>x.id_pengguna===uid&&x.id_elemen===id_elemen&&x.level_wajib===level_wajib);if(!p)return;
+  const e=getElemen(id_elemen);const u2=getUnit(e.id_unit);const u=getU(uid);
+  const kontenLinked=kontenPembelajaran.filter(k=>k.id_elemen===id_elemen);
+  const asesmenLinked=hasilAsesmen.filter(h=>{const r=aturanAsesmen.find(a=>a.id_aturan_asesmen===h.id_aturan_asesmen);return r&&r.id_elemen===id_elemen&&h.id_pengguna_dinilai===uid});
+  const buktiLinked=buktiPembelajaran.filter(b=>b.id_pengguna_pengunggah===uid&&b.id_elemen===id_elemen);
+  openDrawer({
+    title:u2.judul_unit,
+    sub:`${e.kode_elemen} · ${e.nama_elemen}`,
+    body:`
+      <dl class="kv">
+        <dt>Perawat</dt><dd>${u.nama_lengkap} (${uid})</dd>
+        <dt>Level Wajib</dt><dd>${levelChip(level_wajib)}</dd>
+        <dt>Status</dt><dd>${statusChip(p.status_penguasaan)}</dd>
+        <dt>Progres</dt><dd>${pbar(p.persentase_progres)}<b style="font-size:18px">${p.persentase_progres}%</b></dd>
+        <dt>Tanggal Mulai</dt><dd>${p.tanggal_mulai}</dd>
+        <dt>Target Selesai</dt><dd>${p.tanggal_target}</dd>
+        <dt>Aktivitas Terakhir</dt><dd>${p.tanggal_aktivitas_terakhir||'-'}</dd>
+        <dt>Tanggal Selesai</dt><dd>${p.tanggal_selesai||'-'}</dd>
+        <dt>Catatan</dt><dd>${p.catatan_progres||'-'}</dd>
+      </dl>
+      <div class="section-t">Konten Pembelajaran Terkait (${kontenLinked.length})</div>
+      ${kontenLinked.map(k=>`<div style="padding:8px;border:1px solid var(--line);border-radius:6px;margin-bottom:6px;cursor:pointer" onclick="openKontenDetail('${k.id_konten}')"><div class="row between"><span class="chip c-blue no-dot">${k.jenis_konten}</span>${statusChip(k.status_tinjauan)}</div><div class="text-sm mt-2"><b>${k.judul_konten}</b></div></div>`).join('')||'<div class="text-xs text-mute">Belum ada konten tertaut</div>'}
+      <div class="section-t">Hasil Asesmen (${asesmenLinked.length})</div>
+      ${asesmenLinked.map(h=>`<div style="padding:8px;border:1px solid var(--line);border-radius:6px;margin-bottom:6px"><div class="row between"><b>${h.tanggal_asesmen}</b>${statusChip(h.status_hasil_asesmen)}</div><div class="text-xs mt-2">${h.komentar_mentor||h.catatan_penilaian||'-'}</div></div>`).join('')||'<div class="text-xs text-mute">Belum ada asesmen</div>'}
+      <div class="section-t">Bukti Pembelajaran (${buktiLinked.length})</div>
+      ${buktiLinked.map(b=>`<div style="padding:8px;border:1px solid var(--line);border-radius:6px;margin-bottom:6px"><b>${b.nama_bukti}</b><div class="text-xs text-mute">${b.jenis_bukti} · ${b.tanggal_unggah}</div></div>`).join('')||'<div class="text-xs text-mute">Belum ada bukti</div>'}
+    `,
+    foot:`<button class="btn" onclick="closeDrawer()">Tutup</button><button class="btn btn-primary" onclick="closeDrawer();go('evidence')">Buka Portofolio</button>`,
+  });
+}
+
+function openKontenDetail(id){
+  const k=kontenPembelajaran.find(x=>x.id_konten===id);if(!k)return;
+  const e=getElemen(k.id_elemen);const u2=getUnit(e.id_unit);const author=getU(k.id_pengguna);
+  openDrawer({
+    title:k.judul_konten,
+    sub:`${k.id_konten} · ${k.versi_konten}`,
+    body:`
+      <div class="row between mb-3">${statusChip(k.status_tinjauan)}<span class="chip c-blue no-dot">${k.jenis_konten}</span></div>
+      <dl class="kv">
+        <dt>Deskripsi</dt><dd>${k.deskripsi}</dd>
+        <dt>Kompetensi</dt><dd>${u2.judul_unit}</dd>
+        <dt>Elemen</dt><dd>${e.kode_elemen} · ${e.nama_elemen}</dd>
+        <dt>Level Tujuan</dt><dd>${levelChip(k.level_tujuan)}</dd>
+        <dt>Format</dt><dd>${k.format_konten}</dd>
+        <dt>Estimasi Durasi</dt><dd>${k.estimasi_durasi_menit} menit</dd>
+        <dt>Versi</dt><dd>${k.versi_konten}</dd>
+        <dt>Dibuat Oleh</dt><dd>${author?.nama_lengkap}</dd>
+        <dt>Tanggal Publikasi</dt><dd>${k.tanggal_publikasi||'-'}</dd>
+      </dl>
+      ${k.status_tinjauan==='Diterbitkan'?`<div class="hl-box success">✓ Konten ini telah diterbitkan dan dapat diakses oleh perawat.</div>`:k.status_tinjauan==='Disetujui'?`<div class="hl-box">Konten telah disetujui, siap untuk diterbitkan.</div>`:`<div class="hl-box warn">Konten belum diterbitkan — masih dalam status ${k.status_tinjauan}.</div>`}
+    `,
+    foot:`<button class="btn" onclick="closeDrawer()">Tutup</button>
+      ${k.status_tinjauan==='Disetujui'?`<button class="btn btn-primary" onclick="publishKonten('${k.id_konten}');closeDrawer()">Terbitkan Sekarang</button>`:''}
+      ${k.status_tinjauan==='Ditinjau'?`<button class="btn btn-primary" onclick="reviewKonten('${k.id_konten}')">Proses Tinjauan</button>`:''}
+      ${k.status_tinjauan==='Diterbitkan'?`<button class="btn btn-primary" onclick="closeDrawer();toast('Membuka konten…','success')">📖 Buka Konten</button>`:''}`,
+  });
+}
+
+function openDiskusiDetail(id){
+  const d=diskusiKasus.find(x=>x.id_diskusi_kasus===id);if(!d)return;
+  const e=getElemen(d.id_elemen);const u2=getUnit(e.id_unit);const author=getU(d.id_pengguna_pembuat);
+  openDrawer({
+    title:d.judul_kasus,
+    sub:`${d.id_diskusi_kasus} · ${d.tanggal_diskusi}`,
+    body:`
+      <div class="row between mb-3">${statusChip(d.status_diskusi)}${levelChip(d.level_tujuan)}<span class="chip c-blue no-dot">${d.jumlah_peserta} peserta</span></div>
+      <div class="section-t">Uraian Kasus</div>
+      <div class="hl-box mb-3">${d.uraian_kasus}</div>
+      <div class="section-t">Pertanyaan Pemantik</div>
+      <div class="hl-box mb-3">${d.pertanyaan_pemantik}</div>
+      <dl class="kv">
+        <dt>Kompetensi</dt><dd>${u2.judul_unit}</dd>
+        <dt>Elemen</dt><dd>${e.kode_elemen} · ${e.nama_elemen}</dd>
+        <dt>Dibuat oleh</dt><dd>${author?.nama_lengkap}</dd>
+        <dt>Tanggal Diskusi</dt><dd>${d.tanggal_diskusi}</dd>
+      </dl>
+      ${d.ringkasan_pembahasan?`<div class="section-t">Ringkasan Pembahasan</div><div class="hl-box success">${d.ringkasan_pembahasan}</div>`:''}
+      ${d.simpulan_diskusi?`<div class="section-t">Simpulan Diskusi</div><p>${d.simpulan_diskusi}</p>`:''}
+    `,
+    foot:`<button class="btn" onclick="closeDrawer()">Tutup</button>${d.status_diskusi==='Terjadwal'?`<button class="btn btn-primary" onclick="joinDiskusi('${d.id_diskusi_kasus}');closeDrawer()">Ikut Diskusi</button>`:''}`,
+  });
+}
+
+function openMentoringDetail(id){
+  const m=mentoringSesi.find(x=>x.id_mentoring===id);if(!m)return;
+  const mt=getU(m.id_mentor);const p=getU(m.id_peserta);const e=getElemen(m.id_elemen);const u2=getUnit(e.id_unit);
+  openDrawer({
+    title:m.topik_mentoring,
+    sub:`${m.id_mentoring}`,
+    body:`
+      <div class="row mb-3">${statusChip(m.status_mentoring)}</div>
+      <dl class="kv">
+        <dt>Mentor</dt><dd>${mt.nama_lengkap}</dd>
+        <dt>Peserta</dt><dd>${p.nama_lengkap}</dd>
+        <dt>Kompetensi</dt><dd>${u2.judul_unit}</dd>
+        <dt>Elemen</dt><dd>${e.kode_elemen} · ${e.nama_elemen}</dd>
+        <dt>Tanggal Rencana</dt><dd>${m.tanggal_rencana}</dd>
+        <dt>Tanggal Realisasi</dt><dd>${m.tanggal_realisasi||'-'}</dd>
+        <dt>Durasi</dt><dd>${m.durasi_menit} menit</dd>
+      </dl>
+      ${m.ringkasan_pembahasan?`<div class="section-t">Ringkasan Pembahasan</div><div class="hl-box success">${m.ringkasan_pembahasan}</div>`:''}
+      ${m.tindak_lanjut?`<div class="section-t">Tindak Lanjut</div><div class="hl-box warn">${m.tindak_lanjut}</div>`:''}
+    `,
+    foot:`<button class="btn" onclick="closeDrawer()">Tutup</button>${m.status_mentoring==='Terjadwal'?`<button class="btn btn-primary" onclick="openMentoringComplete('${m.id_mentoring}');closeDrawer()">Catat Realisasi</button>`:''}`,
+  });
+}
+
+function openHasilAsmDetail(id){
+  const h=hasilAsesmen.find(x=>x.id_hasil_asesmen===id);if(!h)return;
+  const r=aturanAsesmen.find(a=>a.id_aturan_asesmen===h.id_aturan_asesmen);
+  const e=getElemen(r.id_elemen);const u2=getUnit(e.id_unit);const p=getU(h.id_pengguna_dinilai);const penilai=getU(h.id_pengguna_penilai);
+  openDrawer({
+    title:`Hasil Asesmen · ${u2.judul_unit}`,
+    sub:h.id_hasil_asesmen,
+    body:`
+      <div class="row mb-3">${statusChip(h.status_hasil_asesmen)}<span class="chip c-blue no-dot">${r.metode_asesmen}</span></div>
+      <dl class="kv">
+        <dt>Perawat</dt><dd>${p.nama_lengkap}</dd>
+        <dt>Penilai</dt><dd>${penilai?.nama_lengkap}</dd>
+        <dt>Elemen</dt><dd>${e.kode_elemen} · ${e.nama_elemen}</dd>
+        <dt>Instrumen</dt><dd>${r.instrumen_asesmen}</dd>
+        <dt>Skor</dt><dd><b style="font-size:20px">${h.skor_asesmen}</b></dd>
+        <dt>Ambang Lulus</dt><dd>${r.ambang_kelulusan}</dd>
+        <dt>Upaya ke</dt><dd>${h.upaya_ke}</dd>
+        <dt>Tanggal</dt><dd>${h.tanggal_asesmen}</dd>
+        <dt>Batas Perbaikan</dt><dd>${h.tanggal_batas_perbaikan||'-'}</dd>
+      </dl>
+      ${h.catatan_penilaian?`<div class="section-t">Catatan Penilaian</div><div class="hl-box warn">${h.catatan_penilaian}</div>`:''}
+      ${h.komentar_mentor?`<div class="section-t">Komentar Mentor</div><div class="hl-box">${h.komentar_mentor}</div>`:''}
+      ${h.tindak_lanjut?`<div class="section-t">Tindak Lanjut</div><div class="hl-box warn">${h.tindak_lanjut}</div>`:''}
+    `,
+    foot:`<button class="btn" onclick="closeDrawer()">Tutup</button>`,
+  });
+}
+
+function openEvidenceDetail(id){
+  const b=buktiPembelajaran.find(x=>x.id_bukti_pembelajaran===id);if(!b)return;
+  const e=getElemen(b.id_elemen);const u2=getUnit(e.id_unit);const u=getU(b.id_pengguna_pengunggah);const sumber=sumberBukti.find(s=>s.id_bukti_pembelajaran===id);
+  openDrawer({
+    title:b.nama_bukti,
+    sub:b.id_bukti_pembelajaran,
+    body:`
+      <div class="row mb-3"><span class="chip c-blue no-dot">${b.jenis_bukti}</span></div>
+      <dl class="kv">
+        <dt>Diunggah oleh</dt><dd>${u?.nama_lengkap}</dd>
+        <dt>Kompetensi</dt><dd>${u2.judul_unit}</dd>
+        <dt>Elemen</dt><dd>${e.kode_elemen} · ${e.nama_elemen}</dd>
+        <dt>Jenis Bukti</dt><dd>${b.jenis_bukti}</dd>
+        <dt>Lokasi File</dt><dd class="mono">${b.lokasi_file}</dd>
+        <dt>Tanggal Unggah</dt><dd>${b.tanggal_unggah}</dd>
+        <dt>Sumber</dt><dd>${sumber?`${sumber.jenis_sumber} · ${sumber.id_sumber}`:'-'}</dd>
+      </dl>
+      <div class="hl-box success">📁 Bukti ini telah tersimpan dan terhubung ke portofolio.</div>
+    `,
+    foot:`<button class="btn" onclick="closeDrawer()">Tutup</button>`,
+  });
+}
+
+function openMenteeDetail(uid){
+  const u=getU(uid);if(!u)return;const cb=getCabang(u.id_cabang);
+  const prog=getProgresUser(uid);const avg=prog.length?Math.round(prog.reduce((s,x)=>s+x.persentase_progres,0)/prog.length):0;
+  openDrawer({
+    title:u.nama_lengkap,
+    sub:`${uid} · ${cb?.nama_cabang}`,
+    body:`
+      <div class="row mb-3">${levelChip(u.level_pengguna)}${statusChip(u.status_akun)}</div>
+      <div style="text-align:center;padding:14px 0;border:1px solid var(--line);border-radius:8px;margin-bottom:14px">
+        <div style="font-size:32px;font-weight:700">${avg}%</div><div class="text-xs text-mute">Rata-rata progres kompetensi</div>
+        <div class="mt-2">${pbar(avg,'teal')}</div>
+      </div>
+      <div class="section-t">Ringkasan Progres</div>
+      ${['Tuntas','Sedang Berjalan','Perlu Perbaikan','Terlambat','Belum Mulai'].map(s=>{const ct=prog.filter(p=>p.status_penguasaan===s).length;return ct?`<div class="row between mb-2"><span>${statusChip(s)}</span><b>${ct}</b></div>`:''}).join('')}
+      <div class="section-t">Progres per Elemen</div>
+      ${prog.map(p=>{const e=getElemen(p.id_elemen);const u2=getUnit(e.id_unit);return `<div style="padding:8px;border:1px solid var(--line);border-radius:6px;margin-bottom:6px"><div class="row between mb-2"><span class="text-xs"><b>${u2.judul_unit}</b><div class="text-xs text-mute">${e.nama_elemen}</div></span>${statusChip(p.status_penguasaan)}</div>${pbar(p.persentase_progres)}<div class="text-xs text-mute mt-2">${p.persentase_progres}%</div></div>`}).join('')}
+    `,
+    foot:`<button class="btn" onclick="closeDrawer()">Tutup</button><button class="btn btn-primary" onclick="closeDrawer();openAsesmenForm()">+ Lakukan Asesmen</button>`,
+  });
+}
+
+function openUnitDetail(id_unit){
+  const u=getUnit(id_unit);if(!u)return;const elems=elemenKompetensi.filter(e=>e.id_unit===id_unit);
+  openDrawer({
+    title:u.judul_unit,
+    sub:u.kode_unit,
+    body:`
+      <div class="row mb-3">${statusChip(u.status_unit)}</div>
+      <dl class="kv">
+        <dt>Kode Unit</dt><dd class="mono">${u.kode_unit}</dd>
+        <dt>Deskripsi</dt><dd>${u.deskripsi_unit}</dd>
+        <dt>Urutan</dt><dd>${u.urutan_unit}</dd>
+        <dt>Status</dt><dd>${statusChip(u.status_unit)}</dd>
+      </dl>
+      <div class="section-t">Elemen Kompetensi (${elems.length})</div>
+      ${elems.map(e=>{const rm=roadmapKompetensi.filter(r=>r.id_elemen===e.id_elemen);
+        return `<div style="padding:10px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px">
+          <div class="row between mb-2"><span class="chip c-blue no-dot">${e.kode_elemen}</span>${statusChip(e.status_elemen)}</div>
+          <div style="font-weight:600;font-size:13px">${e.nama_elemen}</div>
+          <div class="text-xs text-mute mt-2">${rm.length} aturan roadmap aktif · ${rm.map(r=>`L${r.level_wajib}→Bln${r.target_waktu_bulan}`).join(', ')}</div>
+          <div class="row mt-2"><button class="btn btn-sm" onclick="openElemenEdit(${e.id_elemen})">Edit Elemen</button></div>
+        </div>`;
+      }).join('')}
+    `,
+    foot:`<button class="btn" onclick="closeDrawer()">Tutup</button><button class="btn btn-primary" onclick="openElemenForm(${id_unit})">+ Tambah Elemen</button>`,
+  });
+}
+
+function openRoadmapDetail(id_elemen, level_wajib){
+  const r=getRoadmap(id_elemen,level_wajib);if(!r)return;
+  const e=getElemen(id_elemen);const u2=getUnit(e.id_unit);
+  const kontenLinked=kontenPembelajaran.filter(k=>k.id_elemen===id_elemen);
+  const asesmenLinked=aturanAsesmen.filter(a=>a.id_elemen===id_elemen);
+  openDrawer({
+    title:`Roadmap: ${e.kode_elemen} Level ${level_wajib}`,
+    sub:`${u2.kode_unit} · ${u2.judul_unit}`,
+    body:`
+      <dl class="kv">
+        <dt>Elemen</dt><dd>${e.kode_elemen} · ${e.nama_elemen}</dd>
+        <dt>Level Wajib</dt><dd>${levelChip(level_wajib)}</dd>
+        <dt>Target Waktu</dt><dd><b>Bulan ${r.target_waktu_bulan}</b></dd>
+        <dt>Periode Evaluasi</dt><dd>${r.periode_evaluasi}</dd>
+        <dt>Urutan Prioritas</dt><dd>${r.urutan_prioritas}</dd>
+        <dt>Status Roadmap</dt><dd>${statusChip(r.status_roadmap)}</dd>
+        <dt>Berlaku Mulai</dt><dd>${r.tanggal_berlaku_mulai}</dd>
+        <dt>Keterangan</dt><dd>${r.keterangan_roadmap||'-'}</dd>
+      </dl>
+      <div class="section-t">Konten Terhubung (${kontenLinked.length})</div>
+      ${kontenLinked.map(k=>`<div class="row between mb-2 text-sm"><span>${k.judul_konten}</span>${statusChip(k.status_tinjauan)}</div>`).join('')||'<div class="text-xs text-mute">Belum ada konten</div>'}
+      <div class="section-t">Aturan Asesmen (${asesmenLinked.length})</div>
+      ${asesmenLinked.map(a=>`<div class="row between mb-2 text-sm"><span>${a.metode_asesmen}</span><span class="text-xs text-mute">ambang ${a.ambang_kelulusan}</span></div>`).join('')||'<div class="text-xs text-mute">Belum ada aturan asesmen</div>'}
+    `,
+    foot:`<button class="btn" onclick="closeDrawer()">Tutup</button><button class="btn btn-primary" onclick="openRoadmapEdit(${id_elemen},${level_wajib});closeDrawer()">Edit Roadmap</button>`,
+  });
+}
+
+function openLogDetail(id){
+  const r=riwayatAktivitas.find(x=>x.id_aktivitas===id);if(!r)return;const u=getU(r.id_pengguna);
+  openDrawer({
+    title:`${r.jenis_aktivitas} — ${r.nama_modul}`,
+    sub:`Aktivitas #${r.id_aktivitas}`,
+    body:`
+      <dl class="kv">
+        <dt>Pengguna</dt><dd>${u?.nama_lengkap||r.id_pengguna}</dd>
+        <dt>Jenis Aktivitas</dt><dd>${r.jenis_aktivitas}</dd>
+        <dt>Modul</dt><dd>${r.nama_modul}</dd>
+        <dt>Entitas</dt><dd>${r.nama_entitas_referensi||'-'}</dd>
+        <dt>ID Entitas</dt><dd class="mono">${r.id_entitas_referensi||'-'}</dd>
+        <dt>Deskripsi</dt><dd>${r.deskripsi_aktivitas}</dd>
+        <dt>Nilai Sebelum</dt><dd>${r.ringkasan_nilai_sebelum||'-'}</dd>
+        <dt>Nilai Sesudah</dt><dd>${r.ringkasan_nilai_sesudah||'-'}</dd>
+        <dt>Status</dt><dd>${statusChip(r.status_aktivitas)}</dd>
+        <dt>Waktu</dt><dd>${r.waktu_aktivitas}</dd>
+      </dl>
+    `,
+    foot:`<button class="btn" onclick="closeDrawer()">Tutup</button>`,
+  });
+}
+
+/* =================== FORMS / MODALS =================== */
+function openKontenForm(){
+  openModal({
+    title:'Tambah Konten Pembelajaran',
+    body:`
+      <div class="field"><label>Judul Konten</label><input class="input" id="fJudul" placeholder="Judul konten pembelajaran"></div>
+      <div class="frow">
+        <div class="field"><label>Jenis Konten</label><select class="select" id="fJenis"><option>Modul Online Terstruktur</option><option>Variasi Kasus</option><option>Tindakan Korektif/Penanganan Masalah</option><option>Decision Points</option><option>Checklist</option><option>Microlearning</option></select></div>
+        <div class="field"><label>Level Tujuan</label><select class="select" id="fLevel"><option>2</option><option>3</option><option>4</option></select></div>
+      </div>
+      <div class="field"><label>Kompetensi (Elemen)</label><select class="select" id="fElem">${elemenKompetensi.map(e=>{const u2=getUnit(e.id_unit);return `<option value="${e.id_elemen}">${u2.kode_unit} / ${e.kode_elemen} · ${e.nama_elemen.slice(0,50)}</option>`}).join('')}</select></div>
+      <div class="frow">
+        <div class="field"><label>Format Konten</label><select class="select"><option>PDF</option><option>Video</option><option>PDF + Video</option><option>PDF + Foto</option></select></div>
+        <div class="field"><label>Estimasi Durasi (menit)</label><input class="input" type="number" value="30"></div>
+      </div>
+      <div class="field"><label>Deskripsi</label><textarea class="input" placeholder="Deskripsi isi konten…"></textarea></div>
+    `,
+    foot:`<button class="btn" onclick="closeModal()">Batal</button><button class="btn btn-primary" onclick="saveKonten()">Simpan sebagai Draft</button>`,
+  });
+}
+function saveKonten(){
+  const judul=$('#fJudul')?.value;
+  if(!judul){toast('Judul konten tidak boleh kosong','warn');return}
+  const id=newId('KTN');
+  const id_elemen=parseInt($('#fElem')?.value);
+  const jenis=$('#fJenis')?.value;
+  const lv=parseInt($('#fLevel')?.value);
+  kontenPembelajaran.push({id_konten:id,id_elemen,id_pengguna:state.user.id_pengguna,judul_konten:judul,jenis_konten:jenis,deskripsi:'(Baru ditambahkan)',format_konten:'PDF',level_tujuan:lv,versi_konten:'v1.0',estimasi_durasi_menit:30,status_tinjauan:'Draft',tanggal_publikasi:null});
+  riwayatAktivitas.unshift({id_aktivitas:riwayatAktivitas.length+1,id_pengguna:state.user.id_pengguna,jenis_aktivitas:'Tambah Konten',nama_modul:'Konten Pembelajaran',nama_entitas_referensi:'Konten Pembelajaran',id_entitas_referensi:id,deskripsi_aktivitas:`Konten baru "${judul}" disimpan sebagai Draft`,status_aktivitas:'Sukses',waktu_aktivitas:new Date().toISOString().slice(0,16).replace('T',' ')});
+  closeModal();toast(`Konten "${judul}" disimpan sebagai Draft (${id})`,'success');
+  go('konten');
+}
+function publishKonten(id){
+  const k=kontenPembelajaran.find(x=>x.id_konten===id);if(!k)return;
+  k.status_tinjauan='Diterbitkan';k.tanggal_publikasi=new Date().toISOString().slice(0,10);
+  riwayatAktivitas.unshift({id_aktivitas:riwayatAktivitas.length+1,id_pengguna:state.user.id_pengguna,jenis_aktivitas:'Publikasi Konten',nama_modul:'Konten Pembelajaran',id_entitas_referensi:id,deskripsi_aktivitas:`Konten ${id} diterbitkan`,status_aktivitas:'Sukses',waktu_aktivitas:new Date().toISOString().slice(0,16).replace('T',' '),ringkasan_nilai_sebelum:'Status: Disetujui',ringkasan_nilai_sesudah:'Status: Diterbitkan'});
+  toast(`Konten "${k.judul_konten}" berhasil diterbitkan!`,'success');go('konten');
+}
+function reviewKonten(id){
+  const k=kontenPembelajaran.find(x=>x.id_konten===id);if(!k)return;
+  if(k.status_tinjauan==='Draft'){k.status_tinjauan='Ditinjau';toast('Konten dipindahkan ke status Ditinjau','success')}
+  else if(k.status_tinjauan==='Ditinjau'){k.status_tinjauan='Disetujui';toast('Konten disetujui, siap diterbitkan','success')}
+  go('konten');
+}
+function openAturanForm(){
+  openModal({
+    title:'Tambah Aturan Asesmen',
+    body:`
+      <div class="field"><label>Kompetensi (Elemen)</label><select class="select">${elemenKompetensi.map(e=>{const u2=getUnit(e.id_unit);return `<option>${u2.kode_unit} / ${e.kode_elemen} · ${e.nama_elemen.slice(0,50)}</option>`}).join('')}</select></div>
+      <div class="frow">
+        <div class="field"><label>Metode Asesmen</label><select class="select"><option>Observasi Prosedur</option><option>Observasi Interaksi Klinis Singkat</option><option>Asesmen Berbasis Kasus</option><option>Kuis Pemahaman Kompetensi</option><option>Checklist Observasi Prosedur</option></select></div>
+        <div class="field"><label>Periode Evaluasi</label><select class="select"><option>Bulanan</option><option>Sekali</option><option>Per Semester</option></select></div>
+      </div>
+      <div class="frow">
+        <div class="field"><label>Instrumen Asesmen</label><input class="input" placeholder="Nama checklist / form / kuis"></div>
+        <div class="field"><label>Ambang Kelulusan</label><input class="input" placeholder="misal: 80% atau Memenuhi"></div>
+      </div>
+      <div class="field"><label><input type="checkbox" checked> Wajib Bukti</label></div>
+    `,
+    foot:`<button class="btn" onclick="closeModal()">Batal</button><button class="btn btn-primary" onclick="closeModal();toast('Aturan asesmen berhasil disimpan','success')">Simpan Aturan</button>`,
+  });
+}
+function openDiskusiForm(){
+  openModal({
+    title:'Tambah Diskusi Kasus',
+    body:`
+      <div class="field"><label>Judul Kasus</label><input class="input" id="dJudul" placeholder="Judul singkat kasus klinis"></div>
+      <div class="frow">
+        <div class="field"><label>Kompetensi (Elemen)</label><select class="select">${elemenKompetensi.map(e=>{const u2=getUnit(e.id_unit);return `<option>${u2.kode_unit} / ${e.kode_elemen}</option>`}).join('')}</select></div>
+        <div class="field"><label>Level Tujuan</label><select class="select"><option>2</option><option>3</option><option>4</option></select></div>
+      </div>
+      <div class="field"><label>Uraian Kasus</label><textarea class="input" placeholder="Deskripsikan situasi klinis, kondisi pasien, dan konteks tindakan…"></textarea></div>
+      <div class="field"><label>Pertanyaan Pemantik</label><textarea class="input" placeholder="Pertanyaan yang memancing diskusi dan refleksi…"></textarea></div>
+      <div class="field"><label>Tanggal Diskusi</label><input class="input" type="date" value="2026-05-10"></div>
+    `,
+    foot:`<button class="btn" onclick="closeModal()">Batal</button><button class="btn btn-primary" onclick="saveDiskusi()">Simpan Diskusi</button>`,
+  });
+}
+function saveDiskusi(){
+  const judul=$('#dJudul')?.value;if(!judul){toast('Judul kasus wajib diisi','warn');return}
+  const id=newId('DK');
+  diskusiKasus.push({id_diskusi_kasus:id,id_elemen:501,id_pengguna_pembuat:state.user.id_pengguna,tanggal_diskusi:'2026-05-10',judul_kasus:judul,uraian_kasus:'(Baru ditambahkan)',level_tujuan:2,pertanyaan_pemantik:'',jumlah_peserta:0,ringkasan_pembahasan:'',status_diskusi:'Terjadwal'});
+  closeModal();toast(`Diskusi kasus "${judul}" (${id}) berhasil disimpan`,'success');go('diskusi');
+}
+function joinDiskusi(id){
+  const d=diskusiKasus.find(x=>x.id_diskusi_kasus===id);if(!d)return;
+  d.jumlah_peserta=(d.jumlah_peserta||0)+1;d.status_diskusi='Berlangsung';
+  riwayatAktivitas.unshift({id_aktivitas:riwayatAktivitas.length+1,id_pengguna:state.user.id_pengguna,jenis_aktivitas:'Ikut Diskusi Kasus',nama_modul:'Diskusi Kasus',id_entitas_referensi:id,deskripsi_aktivitas:`Bergabung ke diskusi kasus ${id}`,status_aktivitas:'Sukses',waktu_aktivitas:new Date().toISOString().slice(0,16).replace('T',' ')});
+  toast(`Anda berhasil bergabung ke diskusi kasus "${d.judul_kasus}"`,'success');go('diskusi');
+}
+function openMentoringForm(){
+  openModal({
+    title:'Catat Sesi Mentoring Baru',
+    body:`
+      <div class="frow">
+        <div class="field"><label>Peserta (Perawat Gigi)</label><select class="select">${pengguna.filter(p=>p.id_peran===1).map(p=>`<option value="${p.id_pengguna}">${p.nama_lengkap}</option>`).join('')}</select></div>
+        <div class="field"><label>Kompetensi (Elemen)</label><select class="select">${elemenKompetensi.slice(0,10).map(e=>{const u2=getUnit(e.id_unit);return `<option value="${e.id_elemen}">${e.kode_elemen} · ${e.nama_elemen.slice(0,40)}</option>`}).join('')}</select></div>
+      </div>
+      <div class="field"><label>Topik Mentoring</label><input class="input" id="mTopik" placeholder="Topik utama sesi mentoring"></div>
+      <div class="frow">
+        <div class="field"><label>Tanggal Rencana</label><input class="input" type="date" value="2026-05-10"></div>
+        <div class="field"><label>Durasi (menit)</label><input class="input" type="number" value="60"></div>
+      </div>
+      <div class="field"><label>Catatan Mentoring</label><textarea class="input" placeholder="Ringkasan pembahasan, tindak lanjut…"></textarea></div>
+    `,
+    foot:`<button class="btn" onclick="closeModal()">Batal</button><button class="btn btn-primary" onclick="saveMentoring()">Simpan Sesi Mentoring</button>`,
+  });
+}
+function saveMentoring(){
+  const topik=$('#mTopik')?.value;if(!topik){toast('Topik mentoring wajib diisi','warn');return}
+  const id=newId('MTR');
+  mentoringSesi.push({id_mentoring:id,id_mentor:state.user.id_pengguna,id_peserta:'PG-001',id_elemen:501,tanggal_rencana:'2026-05-10',tanggal_realisasi:null,durasi_menit:60,topik_mentoring:topik,status_mentoring:'Terjadwal',tindak_lanjut:'',catatan_mentoring:''});
+  closeModal();toast(`Sesi mentoring "${topik}" (${id}) berhasil disimpan`,'success');go('mentoring');
+}
+function openMentoringComplete(id){
+  const m=mentoringSesi.find(x=>x.id_mentoring===id);if(!m)return;
+  openModal({
+    title:'Catat Realisasi Mentoring',
+    body:`
+      <div class="hl-box mb-3"><b>${m.topik_mentoring}</b></div>
+      <div class="frow">
+        <div class="field"><label>Tanggal Realisasi</label><input class="input" type="date" id="mReal" value="${new Date().toISOString().slice(0,10)}"></div>
+        <div class="field"><label>Durasi Aktual (menit)</label><input class="input" type="number" value="${m.durasi_menit}"></div>
+      </div>
+      <div class="field"><label>Ringkasan Pembahasan</label><textarea class="input" id="mRingkasan" placeholder="Apa yang dibahas, temuan, dan hasil praktik…"></textarea></div>
+      <div class="field"><label>Tindak Lanjut</label><textarea class="input" placeholder="Langkah berikutnya, jadwal reasesmen, dll…"></textarea></div>
+    `,
+    foot:`<button class="btn" onclick="closeModal()">Batal</button><button class="btn btn-primary" onclick="completeMentoring('${id}')">Simpan Realisasi</button>`,
+  });
+}
+function completeMentoring(id){
+  const m=mentoringSesi.find(x=>x.id_mentoring===id);if(!m)return;
+  m.status_mentoring='Terlaksana';m.tanggal_realisasi=$('#mReal')?.value||new Date().toISOString().slice(0,10);
+  m.ringkasan_pembahasan=$('#mRingkasan')?.value||'Sesi selesai.';
+  closeModal();toast(`Sesi mentoring ${id} dicatat sebagai Terlaksana`,'success');
+  // Update progres
+  const idx=progresKompetensi.findIndex(p=>p.id_pengguna===m.id_peserta&&p.id_elemen===m.id_elemen);
+  if(idx>=0){progresKompetensi[idx].persentase_progres=Math.min(100,progresKompetensi[idx].persentase_progres+10);progresKompetensi[idx].tanggal_aktivitas_terakhir=new Date().toISOString().slice(0,16).replace('T',' ');}
+  go('mentoring');
+}
+function openAsesmenForm(){
+  openModal({
+    title:'Lakukan Asesmen Kompetensi',
+    body:`
+      <div class="frow">
+        <div class="field"><label>Perawat Dinilai</label><select class="select" id="asPg">${pengguna.filter(p=>p.id_peran===1).map(p=>`<option value="${p.id_pengguna}">${p.nama_lengkap}</option>`).join('')}</select></div>
+        <div class="field"><label>Aturan Asesmen</label><select class="select" id="asRule">${aturanAsesmen.map(a=>{const e=getElemen(a.id_elemen);const u2=getUnit(e.id_unit);return `<option value="${a.id_aturan_asesmen}">${a.metode_asesmen} · ${u2.judul_unit.slice(0,35)}</option>`}).join('')}</select></div>
+      </div>
+      <div class="frow">
+        <div class="field"><label>Skor / Hasil</label><input class="input" id="asSkor" placeholder="misal: 85% atau Memenuhi"></div>
+        <div class="field"><label>Tanggal Asesmen</label><input class="input" type="date" value="${new Date().toISOString().slice(0,10)}"></div>
+      </div>
+      <div class="field"><label>Status Hasil</label><select class="select" id="asStatus"><option>Memenuhi</option><option>Perlu Perbaikan</option><option>Belum Tuntas</option></select></div>
+      <div class="field"><label>Catatan Penilaian</label><textarea class="input" id="asCatatan" placeholder="Apa yang diamati, poin yang dinilai…"></textarea></div>
+      <div class="field"><label>Komentar Mentor</label><textarea class="input" id="asKomen" placeholder="Feedback spesifik untuk perbaikan perawat…"></textarea></div>
+      <div class="field"><label>Tindak Lanjut</label><input class="input" placeholder="Langkah perbaikan, jadwal reasesmen…"></div>
+    `,
+    foot:`<button class="btn" onclick="closeModal()">Batal</button><button class="btn btn-primary" onclick="saveAsesmen()">Simpan Hasil Asesmen</button>`,
+    large:true,
+  });
+}
+function saveAsesmen(){
+  const skor=$('#asSkor')?.value;if(!skor){toast('Skor/hasil wajib diisi','warn');return}
+  const id=newId('ASM');const ruleId=$('#asRule')?.value;const pgId=$('#asPg')?.value;
+  const status=$('#asStatus')?.value;const rule=aturanAsesmen.find(a=>a.id_aturan_asesmen===ruleId);
+  hasilAsesmen.push({id_hasil_asesmen:id,id_aturan_asesmen:ruleId,id_pengguna_dinilai:pgId,id_pengguna_penilai:state.user.id_pengguna,upaya_ke:1,tanggal_asesmen:new Date().toISOString().slice(0,10),skor_asesmen:skor,status_hasil_asesmen:status,catatan_penilaian:$('#asCatatan')?.value,komentar_mentor:$('#asKomen')?.value,tindak_lanjut:''});
+  // Update progres
+  if(rule){const idx=progresKompetensi.findIndex(p=>p.id_pengguna===pgId&&p.id_elemen===rule.id_elemen);if(idx>=0){progresKompetensi[idx].status_penguasaan=status==='Memenuhi'?'Tuntas':'Perlu Perbaikan';progresKompetensi[idx].tanggal_pembaruan_status=new Date().toISOString().slice(0,10);}}
+  riwayatAktivitas.unshift({id_aktivitas:riwayatAktivitas.length+1,id_pengguna:state.user.id_pengguna,jenis_aktivitas:'Input Asesmen',nama_modul:'Asesmen',id_entitas_referensi:id,deskripsi_aktivitas:`Asesmen ${id} untuk ${pgId} — ${status}`,status_aktivitas:'Sukses',waktu_aktivitas:new Date().toISOString().slice(0,16).replace('T',' ')});
+  closeModal();toast(`Hasil asesmen (${id}) berhasil disimpan — ${status}`,'success');go('asesmen');
+}
+function openUploadEvidence(){
+  openModal({
+    title:'Unggah Bukti Pembelajaran',
+    body:`
+      <div class="field"><label>Nama Bukti</label><input class="input" id="bNama" placeholder="Nama file atau deskripsi bukti"></div>
+      <div class="frow">
+        <div class="field"><label>Jenis Bukti</label><select class="select" id="bJenis"><option>Dokumen</option><option>Foto</option><option>Video</option><option>Lampiran</option></select></div>
+        <div class="field"><label>Kompetensi (Elemen)</label><select class="select" id="bElem">${elemenKompetensi.slice(0,10).map(e=>{const u2=getUnit(e.id_unit);return `<option value="${e.id_elemen}">${e.kode_elemen} · ${e.nama_elemen.slice(0,40)}</option>`}).join('')}</select></div>
+      </div>
+      <div class="field"><label>Sumber Bukti</label><select class="select" id="bSumber"><option>Asesmen</option><option>Mentoring</option><option>Diskusi Kasus</option><option>Belajar Mandiri</option></select></div>
+      <div class="field"><label>ID Sumber (opsional)</label><input class="input" placeholder="misal: ASM-2026-103 atau MTR-2026-021"></div>
+      <div class="field"><label>Upload File (simulasi)</label><input class="input" type="file" style="padding:6px"></div>
+    `,
+    foot:`<button class="btn" onclick="closeModal()">Batal</button><button class="btn btn-primary" onclick="saveEvidence()">Unggah Bukti</button>`,
+  });
+}
+function saveEvidence(){
+  const nama=$('#bNama')?.value;if(!nama){toast('Nama bukti wajib diisi','warn');return}
+  const id=newId('BKT');const id_elemen=parseInt($('#bElem')?.value);
+  buktiPembelajaran.push({id_bukti_pembelajaran:id,id_pengguna_pengunggah:state.user.id_pengguna,id_elemen,jenis_bukti:$('#bJenis')?.value||'Dokumen',nama_bukti:nama,lokasi_file:`/uploads/${id}.pdf`,tanggal_unggah:new Date().toISOString().slice(0,16).replace('T',' ')});
+  const sumber=$('#bSumber')?.value||'Belajar Mandiri';
+  sumberBukti.push({id_bukti_sumber:sumberBukti.length+1,id_bukti_pembelajaran:id,jenis_sumber:sumber,id_sumber:''});
+  // Update progres
+  const idx=progresKompetensi.findIndex(p=>p.id_pengguna===state.user.id_pengguna&&p.id_elemen===id_elemen);
+  if(idx>=0){progresKompetensi[idx].persentase_progres=Math.min(100,progresKompetensi[idx].persentase_progres+5);if(progresKompetensi[idx].status_penguasaan==='Belum Mulai')progresKompetensi[idx].status_penguasaan='Sedang Berjalan';}
+  riwayatAktivitas.unshift({id_aktivitas:riwayatAktivitas.length+1,id_pengguna:state.user.id_pengguna,jenis_aktivitas:'Upload Bukti',nama_modul:'Evidence',id_entitas_referensi:id,deskripsi_aktivitas:`Upload bukti "${nama}"`,status_aktivitas:'Sukses',waktu_aktivitas:new Date().toISOString().slice(0,16).replace('T',' ')});
+  closeModal();toast(`Bukti "${nama}" (${id}) berhasil diunggah`,'success');go('evidence');
+}
+function openUnitForm(){
+  openModal({
+    title:'Tambah Unit Kompetensi',
+    body:`
+      <div class="frow">
+        <div class="field"><label>Kode Unit</label><input class="input" placeholder="misal: Q.86TGM02.030.1"></div>
+        <div class="field"><label>Urutan</label><input class="input" type="number" value="${unitKompetensi.length+1}"></div>
+      </div>
+      <div class="field"><label>Judul Unit</label><input class="input" placeholder="Judul lengkap unit kompetensi"></div>
+      <div class="field"><label>Deskripsi Unit</label><textarea class="input" placeholder="Cakupan dan konteks unit kompetensi…"></textarea></div>
+    `,
+    foot:`<button class="btn" onclick="closeModal()">Batal</button><button class="btn btn-primary" onclick="closeModal();toast('Unit kompetensi baru berhasil disimpan','success')">Simpan Unit</button>`,
+  });
+}
+function openElemenForm(id_unit){
+  openModal({
+    title:'Tambah Elemen Kompetensi',
+    body:`
+      <div class="field"><label>Unit Induk</label><select class="select">${unitKompetensi.map(u=>`<option value="${u.id_unit}" ${u.id_unit===id_unit?'selected':''}>${u.kode_unit} · ${u.judul_unit.slice(0,50)}</option>`).join('')}</select></div>
+      <div class="frow">
+        <div class="field"><label>Kode Elemen</label><input class="input" placeholder="misal: E1, E2, E3"></div>
+        <div class="field"><label>Urutan</label><input class="input" type="number" value="1"></div>
+      </div>
+      <div class="field"><label>Nama Elemen</label><input class="input" placeholder="Nama lengkap elemen kompetensi"></div>
+    `,
+    foot:`<button class="btn" onclick="closeModal()">Batal</button><button class="btn btn-primary" onclick="closeModal();toast('Elemen kompetensi berhasil disimpan','success');go('framework')">Simpan Elemen</button>`,
+  });
+}
+function openElemenEdit(id){openElemenForm()}
+function openRoadmapForm(){
+  openModal({
+    title:'Tambah Aturan Roadmap Kompetensi',
+    body:`
+      <div class="hl-box mb-3">💡 Composite key: <b>id_elemen + level_wajib</b>. Satu elemen dapat memiliki aturan roadmap berbeda untuk setiap level wajib.</div>
+      <div class="field"><label>Elemen Kompetensi</label><select class="select">${elemenKompetensi.map(e=>{const u2=getUnit(e.id_unit);return `<option value="${e.id_elemen}">${u2.kode_unit} / ${e.kode_elemen} · ${e.nama_elemen.slice(0,50)}</option>`}).join('')}</select></div>
+      <div class="frow three">
+        <div class="field"><label>Level Wajib</label><select class="select"><option>2</option><option>3</option><option>4</option></select></div>
+        <div class="field"><label>Target Bulan</label><select class="select">${[1,2,3,4,5,6].map(m=>`<option>${m}</option>`).join('')}</select></div>
+        <div class="field"><label>Urutan Prioritas</label><input class="input" type="number" value="${roadmapKompetensi.length+1}"></div>
+      </div>
+      <div class="frow">
+        <div class="field"><label>Periode Evaluasi</label><select class="select"><option>Bulanan</option><option>Per Semester</option><option>Sekali</option></select></div>
+        <div class="field"><label>Berlaku Mulai</label><input class="input" type="date" value="2026-01-01"></div>
+      </div>
+      <div class="field"><label>Keterangan Roadmap (opsional)</label><textarea class="input" placeholder="Catatan tambahan…"></textarea></div>
+    `,
+    foot:`<button class="btn" onclick="closeModal()">Batal</button><button class="btn btn-primary" onclick="closeModal();toast('Aturan roadmap baru berhasil disimpan','success');go('roadmap')">Simpan Roadmap</button>`,
+    large:true,
+  });
+}
+function openRoadmapEdit(id_elemen,level_wajib){
+  const r=getRoadmap(id_elemen,level_wajib);if(!r)return;
+  const e=getElemen(id_elemen);const u2=getUnit(e.id_unit);
+  openModal({
+    title:'Edit Aturan Roadmap',
+    body:`
+      <div class="hl-box mb-3"><b>${u2.judul_unit}</b><br>${e.kode_elemen} · ${e.nama_elemen}</div>
+      <div class="frow three">
+        <div class="field"><label>Level Wajib</label><select class="select"><option ${r.level_wajib===2?'selected':''}>2</option><option ${r.level_wajib===3?'selected':''}>3</option><option ${r.level_wajib===4?'selected':''}>4</option></select></div>
+        <div class="field"><label>Target Bulan</label><select class="select" id="eTarget">${[1,2,3,4,5,6].map(m=>`<option ${r.target_waktu_bulan===m?'selected':''}>${m}</option>`).join('')}</select></div>
+        <div class="field"><label>Urutan Prioritas</label><input class="input" type="number" id="ePrio" value="${r.urutan_prioritas}"></div>
+      </div>
+      <div class="frow">
+        <div class="field"><label>Periode Evaluasi</label><select class="select"><option>Bulanan</option><option>Per Semester</option><option>Sekali</option></select></div>
+        <div class="field"><label>Status Roadmap</label><select class="select" id="eSt"><option ${r.status_roadmap==='Aktif'?'selected':''}>Aktif</option><option ${r.status_roadmap!=='Aktif'?'selected':''}>Nonaktif</option></select></div>
+      </div>
+      <div class="field"><label>Keterangan</label><textarea class="input">${r.keterangan_roadmap||''}</textarea></div>
+    `,
+    foot:`<button class="btn" onclick="closeModal()">Batal</button><button class="btn btn-primary" onclick="saveRoadmapEdit(${id_elemen},${level_wajib})">Simpan Perubahan</button>`,
+    large:true,
+  });
+}
+function saveRoadmapEdit(id_elemen,level_wajib){
+  const r=getRoadmap(id_elemen,level_wajib);if(!r)return;
+  const oldBulan=r.target_waktu_bulan;
+  r.target_waktu_bulan=parseInt($('#eTarget')?.value)||r.target_waktu_bulan;
+  r.urutan_prioritas=parseInt($('#ePrio')?.value)||r.urutan_prioritas;
+  r.status_roadmap=$('#eSt')?.value||r.status_roadmap;
+  riwayatAktivitas.unshift({id_aktivitas:riwayatAktivitas.length+1,id_pengguna:state.user.id_pengguna,jenis_aktivitas:'Update Roadmap',nama_modul:'Roadmap Kompetensi',id_entitas_referensi:`E${id_elemen}-L${level_wajib}`,deskripsi_aktivitas:`Update roadmap elemen ${id_elemen} level ${level_wajib}`,status_aktivitas:'Sukses',waktu_aktivitas:new Date().toISOString().slice(0,16).replace('T',' '),ringkasan_nilai_sebelum:`target_waktu_bulan: ${oldBulan}`,ringkasan_nilai_sesudah:`target_waktu_bulan: ${r.target_waktu_bulan}`});
+  closeModal();toast('Aturan roadmap berhasil diperbarui','success');go('roadmap');
+}
+function openPraktikForm(){
+  openModal({
+    title:'Dokumentasikan Pengetahuan Praktik',
+    body:`
+      <div class="seci-banner" style="margin-bottom:12px">
+        <div class="seci" style="cursor:pointer;border-color:var(--primary)" onclick="setPJenis('Variasi Kasus')"><div class="sk">Variasi Kasus</div><div class="sd">Dokumentasi variasi kondisi pasien</div></div>
+        <div class="seci" style="cursor:pointer" onclick="setPJenis('Tindakan Korektif/Penanganan Masalah')"><div class="sk">Tindakan Korektif</div><div class="sd">Penanganan masalah / kesalahan umum</div></div>
+        <div class="seci" style="cursor:pointer" onclick="setPJenis('Decision Points')"><div class="sk">Decision Points</div><div class="sd">Titik keputusan klinis penting</div></div>
+      </div>
+      <div class="field"><label>Jenis Pengetahuan</label><select class="select" id="pJenis"><option>Variasi Kasus</option><option>Tindakan Korektif/Penanganan Masalah</option><option>Decision Points</option></select></div>
+      <div class="field"><label>Kompetensi (Elemen)</label><select class="select">${elemenKompetensi.slice(0,10).map(e=>{const u2=getUnit(e.id_unit);return `<option>${u2.kode_unit} / ${e.kode_elemen} · ${e.nama_elemen.slice(0,40)}</option>`}).join('')}</select></div>
+      <div class="field"><label>Judul</label><input class="input" id="pJudul" placeholder="Judul singkat pengetahuan praktik"></div>
+      <div class="field"><label>Uraian / Konten</label><textarea class="input" style="min-height:120px" placeholder="Deskripsikan variasi kasus, cara menangani, atau titik keputusan…"></textarea></div>
+    `,
+    foot:`<button class="btn" onclick="closeModal()">Batal</button><button class="btn btn-primary" onclick="savePraktik()">Simpan & Ajukan Tinjauan</button>`,
+    large:true,
+  });
+}
+function setPJenis(v){const s=$('#pJenis');if(s)s.value=v}
+function savePraktik(){
+  const judul=$('#pJudul')?.value;if(!judul){toast('Judul wajib diisi','warn');return}
+  const jenis=$('#pJenis')?.value||'Variasi Kasus';
+  const id=newId('KTN');
+  kontenPembelajaran.push({id_konten:id,id_elemen:501,id_pengguna:state.user.id_pengguna,judul_konten:judul,jenis_konten:jenis,deskripsi:'(Pengetahuan praktik baru dari mentor)',format_konten:'PDF',level_tujuan:2,versi_konten:'v1.0',estimasi_durasi_menit:20,status_tinjauan:'Ditinjau',tanggal_publikasi:null});
+  closeModal();toast(`Pengetahuan praktik "${judul}" disimpan & menunggu tinjauan Tim Training`,'success');go('praktik');
+}
+function startKuis(id){
+  openModal({
+    title:'Kuis Pemahaman Kompetensi',
+    body:`
+      <div class="hl-box mb-3">Ini adalah simulasi kuis. Pilih jawaban terbaik untuk setiap pertanyaan.</div>
+      <div style="margin-bottom:14px"><b>Pertanyaan 1:</b> Apa langkah pertama dalam menyiapkan prasarana ruang pelayanan gigi?<br><br>
+        <label><input type="radio" name="q1" value="a"> Memeriksa alat sterilisasi</label><br>
+        <label><input type="radio" name="q1" value="b"> Memastikan ventilasi dan pencahayaan ruang</label><br>
+        <label><input type="radio" name="q1" value="c"> Mengisi catatan pasien</label>
+      </div>
+      <div style="margin-bottom:14px"><b>Pertanyaan 2:</b> Kapan desinfeksi dental unit harus dilakukan?<br><br>
+        <label><input type="radio" name="q2" value="a"> Setelah setiap pasien</label><br>
+        <label><input type="radio" name="q2" value="b"> Sekali per shift</label><br>
+        <label><input type="radio" name="q2" value="c"> Sekali per hari</label>
+      </div>
+    `,
+    foot:`<button class="btn" onclick="closeModal()">Batal</button><button class="btn btn-primary" onclick="submitKuis()">Kumpulkan Jawaban</button>`,
+  });
+}
+function submitKuis(){closeModal();toast('Kuis selesai! Skor: 90% — Memenuhi ambang kelulusan (70%)','success')}
+function generateLaporan(){toast('Laporan LAP-2026-004 berhasil digenerate','success')}
+function downloadLaporan(){toast('Laporan sedang diunduh… (simulasi)','success')}
+
+/* =================== PAGE HELPER =================== */
+function pageH(title, sub){return `<div class="page-h"><div><h1>${title}</h1>${sub?`<p class="sub">${sub}</p>`:''}</div></div>`}
+function pageActions(html){return `<div class="row mb-3" style="justify-content:flex-end">${html}</div>`}
+function stat(label,val,delta,ico,type){return `<div class="stat ${type||''}"><div class="lbl">${label}</div><div class="val">${val}</div>${delta?`<div class="delta">${delta}</div>`:''}<div class="ic">${ico}</div></div>`}
